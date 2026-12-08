@@ -5,7 +5,7 @@
   "description": "A communication mandate issued with no delegation behind it: the human was present and approved this one send.",
   "author": "APH Protocol Contributors",
   "authors": [],
-  "license": "Apache-2.0",
+  "license": "<$::License::Apache2_0>",
   "tags": ["aph", "example", "communication-mandate", "human-present"],
   "framework": "n",
   "repository": null,

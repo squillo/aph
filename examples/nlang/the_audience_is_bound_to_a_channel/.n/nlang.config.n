@@ -5,7 +5,7 @@
   "description": "An Audience with channel_binding: a positional platform-and-channel pair that pins the credential to one place.",
   "author": "APH Protocol Contributors",
   "authors": [],
-  "license": "Apache-2.0",
+  "license": "<$::License::Apache2_0>",
   "tags": ["aph", "example", "audience", "channel-binding"],
   "framework": "n",
   "repository": null,

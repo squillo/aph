@@ -5,7 +5,7 @@
   "description": "PrincipalSigned: the human signs first for authentication, the notary signs second and names the first proof as previous_proof.",
   "author": "APH Protocol Contributors",
   "authors": [],
-  "license": "Apache-2.0",
+  "license": "<$::License::Apache2_0>",
   "tags": ["aph", "example", "attestation", "principal-signed"],
   "framework": "n",
   "repository": null,

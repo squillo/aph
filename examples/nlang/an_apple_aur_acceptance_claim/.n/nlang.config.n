@@ -5,7 +5,7 @@
   "description": "An AppleAurAcceptanceClaim on the credential subject: which user on which device accepted which agreement text, and when.",
   "author": "APH Protocol Contributors",
   "authors": [],
-  "license": "Apache-2.0",
+  "license": "<$::License::Apache2_0>",
   "tags": ["aph", "example", "apple-aur"],
   "framework": "n",
   "repository": null,

@@ -9,26 +9,26 @@
   "@com::squillo/aph@0.1.0" {
     use { * },
     from: "../../../snapp/aph@0.1.0.nbin",
-    integrity: "sha256-125e2d3a19920a1d4ef7b3d7b96984214957907c76e72d077db965986dd088ea"
+    integrity: "sha256-a7ffdb8f52dc5960e0331ae0c0ac313eb71ca6138c98b0e42d0b3fa31acfb958"
   }
 }
 
 mod * {
   #[test]
   fn a_bulk_send_is_its_own_class() -> () {
-    let c: CommunicationDescriptor = { content_class: "BulkSend", body_sha256: "1b65f29c4ec86d674937eb5e2a2c9488c28223ea806b4f4852d9e957e3dcad32", body_size: 108, preview_lines: 1, preview: "Season tickets renew on May 1. Your seats are held until then; nothing is charged without your confirmation." }
+    let c: APH_SPEC::APH_ENVELOPE::CommunicationDescriptor = { content_class: "BulkSend", body_sha256: "1b65f29c4ec86d674937eb5e2a2c9488c28223ea806b4f4852d9e957e3dcad32", body_size: 108, preview_lines: 1, preview: "Season tickets renew on May 1. Your seats are held until then; nothing is charged without your confirmation." }
     assert_eq!(c.content_class, "BulkSend")
   }
 
   #[test]
   fn the_delegation_caps_sends_per_hour() -> () {
-    let d: DelegationMandate = { id: "urn:uuid:6b7c8d9e-0f1a-4b2c-9d3e-4f5a6b7c8d9e", human_principal_did: "did:web:example.org:boxoffice:nadia-petrov", agent_did: "did:web:example.org:agents:season-tickets", allowed_channels: ["email"], allowed_recipient_classes: ["Human"], rate_limit_per_hour: 12, valid_from: "2026-03-01T00:00:00Z", valid_until: "2026-06-01T00:00:00Z", principal_signature: "z2VbNmKj8LpOy5TgHs3FdAq9ZcXv7BnMk4Jl6Gh2FdSa1QwErTy3UiOp5AsDfGh7JkLz9XcVbNm0QwErTy", notary_signature: "z4Jl6Gh2FdSa1QwErTy3UiOp5AsDfGh7JkLz9XcVbNm0QwErTy2VbNmKj8LpOy5TgHs3FdAq9ZcXv7BnMk" }
+    let d: APH_SPEC::APH_MANDATES::DelegationMandate = { id: "urn:uuid:6b7c8d9e-0f1a-4b2c-9d3e-4f5a6b7c8d9e", human_principal_did: "did:web:example.org:boxoffice:nadia-petrov", agent_did: "did:web:example.org:agents:season-tickets", allowed_channels: ["email"], allowed_recipient_classes: ["Human"], rate_limit_per_hour: 12, valid_from: "2026-03-01T00:00:00Z", valid_until: "2026-06-01T00:00:00Z", principal_signature: "z2VbNmKj8LpOy5TgHs3FdAq9ZcXv7BnMk4Jl6Gh2FdSa1QwErTy3UiOp5AsDfGh7JkLz9XcVbNm0QwErTy", notary_signature: "z4Jl6Gh2FdSa1QwErTy3UiOp5AsDfGh7JkLz9XcVbNm0QwErTy2VbNmKj8LpOy5TgHs3FdAq9ZcXv7BnMk" }
     assert_eq!(d.rate_limit_per_hour, 12)
   }
 
   #[test]
   fn the_delegation_is_for_people_only() -> () {
-    let d: DelegationMandate = { id: "urn:uuid:6b7c8d9e-0f1a-4b2c-9d3e-4f5a6b7c8d9e", human_principal_did: "did:web:example.org:boxoffice:nadia-petrov", agent_did: "did:web:example.org:agents:season-tickets", allowed_channels: ["email"], allowed_recipient_classes: ["Human"], rate_limit_per_hour: 12, valid_from: "2026-03-01T00:00:00Z", valid_until: "2026-06-01T00:00:00Z", principal_signature: "z2VbNmKj8LpOy5TgHs3FdAq9ZcXv7BnMk4Jl6Gh2FdSa1QwErTy3UiOp5AsDfGh7JkLz9XcVbNm0QwErTy", notary_signature: "z4Jl6Gh2FdSa1QwErTy3UiOp5AsDfGh7JkLz9XcVbNm0QwErTy2VbNmKj8LpOy5TgHs3FdAq9ZcXv7BnMk" }
+    let d: APH_SPEC::APH_MANDATES::DelegationMandate = { id: "urn:uuid:6b7c8d9e-0f1a-4b2c-9d3e-4f5a6b7c8d9e", human_principal_did: "did:web:example.org:boxoffice:nadia-petrov", agent_did: "did:web:example.org:agents:season-tickets", allowed_channels: ["email"], allowed_recipient_classes: ["Human"], rate_limit_per_hour: 12, valid_from: "2026-03-01T00:00:00Z", valid_until: "2026-06-01T00:00:00Z", principal_signature: "z2VbNmKj8LpOy5TgHs3FdAq9ZcXv7BnMk4Jl6Gh2FdSa1QwErTy3UiOp5AsDfGh7JkLz9XcVbNm0QwErTy", notary_signature: "z4Jl6Gh2FdSa1QwErTy3UiOp5AsDfGh7JkLz9XcVbNm0QwErTy2VbNmKj8LpOy5TgHs3FdAq9ZcXv7BnMk" }
     assert_eq!(d.allowed_recipient_classes[0], "Human")
   }
 }

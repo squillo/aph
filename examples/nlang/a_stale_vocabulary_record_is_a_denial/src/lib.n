@@ -10,20 +10,20 @@
   "@com::squillo/aph@0.1.0" {
     use { * },
     from: "../../../snapp/aph@0.1.0.nbin",
-    integrity: "sha256-125e2d3a19920a1d4ef7b3d7b96984214957907c76e72d077db965986dd088ea"
+    integrity: "sha256-a7ffdb8f52dc5960e0331ae0c0ac313eb71ca6138c98b0e42d0b3fa31acfb958"
   }
 }
 
 mod * {
   #[test]
   fn the_envelope_cites_the_old_digest() -> () {
-    let cited: VocabularyRef = { name: "@com::example/house-rules", version: "1.1.0", digest: "sha256-Yp9vN8ugHI3KvpI9ppYsqjdyTGEyKX6yxEWpi/Xe3nY=" }
+    let cited: APH_SPEC::APH_ENVELOPE::VocabularyRef = { name: "@com::example/house-rules", version: "1.1.0", digest: "sha256-Yp9vN8ugHI3KvpI9ppYsqjdyTGEyKX6yxEWpi/Xe3nY=" }
     assert_eq!(cited.version, "1.1.0")
   }
 
   #[test]
   fn the_publisher_now_records_another() -> () {
-    let published: VocabularyRef = { name: "@com::example/house-rules", version: "1.2.0", digest: "sha256-MC08fz8hH5YxKtu58gvsvSqC4GETPvBzcg7J6/NrfNw=" }
+    let published: APH_SPEC::APH_ENVELOPE::VocabularyRef = { name: "@com::example/house-rules", version: "1.2.0", digest: "sha256-MC08fz8hH5YxKtu58gvsvSqC4GETPvBzcg7J6/NrfNw=" }
     assert_eq!(published.version, "1.2.0")
   }
 

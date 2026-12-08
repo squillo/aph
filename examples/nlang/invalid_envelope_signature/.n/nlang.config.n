@@ -5,7 +5,7 @@
   "description": "A proof whose value does not verify over the envelope bytes: InvalidEnvelopeSignature, the first thing a recipient checks.",
   "author": "APH Protocol Contributors",
   "authors": [],
-  "license": "Apache-2.0",
+  "license": "<$::License::Apache2_0>",
   "tags": ["aph", "example", "error", "signature"],
   "framework": "n",
   "repository": null,

@@ -9,26 +9,26 @@
   "@com::squillo/aph@0.1.0" {
     use { * },
     from: "../../../snapp/aph@0.1.0.nbin",
-    integrity: "sha256-125e2d3a19920a1d4ef7b3d7b96984214957907c76e72d077db965986dd088ea"
+    integrity: "sha256-a7ffdb8f52dc5960e0331ae0c0ac313eb71ca6138c98b0e42d0b3fa31acfb958"
   }
 }
 
 mod * {
   #[test]
   fn three_channels_are_listed() -> () {
-    let d: DelegationMandate = { id: "urn:uuid:2d4f6a8c-0e1b-4d3c-9a7b-5c6d7e8f9a0b", human_principal_did: "did:web:example.com:partners:jonah-whitfield", agent_did: "did:web:example.com:agents:project-coordinator", allowed_channels: ["slack", "email", "teams"], valid_from: "2026-01-15T00:00:00Z", valid_until: "2027-01-15T00:00:00Z", principal_signature: "z2VbNmKj8LpOy5TgHs3FdAq9ZcXv7BnMk4Jl6Gh2FdSa1QwErTy3UiOp5AsDfGh7JkLz9XcVbNm0QwErTy", notary_signature: "z4Jl6Gh2FdSa1QwErTy3UiOp5AsDfGh7JkLz9XcVbNm0QwErTy2VbNmKj8LpOy5TgHs3FdAq9ZcXv7BnMk" }
+    let d: APH_SPEC::APH_MANDATES::DelegationMandate = { id: "urn:uuid:2d4f6a8c-0e1b-4d3c-9a7b-5c6d7e8f9a0b", human_principal_did: "did:web:example.com:partners:jonah-whitfield", agent_did: "did:web:example.com:agents:project-coordinator", allowed_channels: ["slack", "email", "teams"], valid_from: "2026-01-15T00:00:00Z", valid_until: "2027-01-15T00:00:00Z", principal_signature: "z2VbNmKj8LpOy5TgHs3FdAq9ZcXv7BnMk4Jl6Gh2FdSa1QwErTy3UiOp5AsDfGh7JkLz9XcVbNm0QwErTy", notary_signature: "z4Jl6Gh2FdSa1QwErTy3UiOp5AsDfGh7JkLz9XcVbNm0QwErTy2VbNmKj8LpOy5TgHs3FdAq9ZcXv7BnMk" }
     assert_eq!(d.allowed_channels.len(), 3)
   }
 
   #[test]
   fn teams_is_the_third() -> () {
-    let d: DelegationMandate = { id: "urn:uuid:2d4f6a8c-0e1b-4d3c-9a7b-5c6d7e8f9a0b", human_principal_did: "did:web:example.com:partners:jonah-whitfield", agent_did: "did:web:example.com:agents:project-coordinator", allowed_channels: ["slack", "email", "teams"], valid_from: "2026-01-15T00:00:00Z", valid_until: "2027-01-15T00:00:00Z", principal_signature: "z2VbNmKj8LpOy5TgHs3FdAq9ZcXv7BnMk4Jl6Gh2FdSa1QwErTy3UiOp5AsDfGh7JkLz9XcVbNm0QwErTy", notary_signature: "z4Jl6Gh2FdSa1QwErTy3UiOp5AsDfGh7JkLz9XcVbNm0QwErTy2VbNmKj8LpOy5TgHs3FdAq9ZcXv7BnMk" }
+    let d: APH_SPEC::APH_MANDATES::DelegationMandate = { id: "urn:uuid:2d4f6a8c-0e1b-4d3c-9a7b-5c6d7e8f9a0b", human_principal_did: "did:web:example.com:partners:jonah-whitfield", agent_did: "did:web:example.com:agents:project-coordinator", allowed_channels: ["slack", "email", "teams"], valid_from: "2026-01-15T00:00:00Z", valid_until: "2027-01-15T00:00:00Z", principal_signature: "z2VbNmKj8LpOy5TgHs3FdAq9ZcXv7BnMk4Jl6Gh2FdSa1QwErTy3UiOp5AsDfGh7JkLz9XcVbNm0QwErTy", notary_signature: "z4Jl6Gh2FdSa1QwErTy3UiOp5AsDfGh7JkLz9XcVbNm0QwErTy2VbNmKj8LpOy5TgHs3FdAq9ZcXv7BnMk" }
     assert_eq!(d.allowed_channels[2], "teams")
   }
 
   #[test]
   fn an_envelope_on_a_listed_channel_matches() -> () {
-    let ch: ChannelDescriptor = { kind: "teams", recipient_addressing: ["19:a1b2c3d4e5f6@thread.v2"], recipient_class: "Human" }
+    let ch: APH_SPEC::APH_ENVELOPE::ChannelDescriptor = { kind: "teams", recipient_addressing: ["19:a1b2c3d4e5f6@thread.v2"], recipient_class: "Human" }
     assert_eq!(ch.kind, "teams")
   }
 }

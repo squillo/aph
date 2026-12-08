@@ -5,7 +5,7 @@
   "description": "A communication mandate presented after its expires_at; the envelope is refused with MandateExpired even though the signature is sound.",
   "author": "APH Protocol Contributors",
   "authors": [],
-  "license": "Apache-2.0",
+  "license": "<$::License::Apache2_0>",
   "tags": ["aph", "example", "communication-mandate", "expired"],
   "framework": "n",
   "repository": null,

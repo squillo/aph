@@ -5,7 +5,7 @@
   "description": "A WhatsApp appointment reminder to a fictional 555 number, sent under a standing per-channel mandate.",
   "author": "APH Protocol Contributors",
   "authors": [],
-  "license": "Apache-2.0",
+  "license": "<$::License::Apache2_0>",
   "tags": ["aph", "example", "envelope", "whatsapp"],
   "framework": "n",
   "repository": null,

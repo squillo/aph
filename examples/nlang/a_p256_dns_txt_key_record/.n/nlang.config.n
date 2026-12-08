@@ -5,7 +5,7 @@
   "description": "A DNS TXT key record for a P-256 notary key: alg p256 and k as the SEC 1 compressed point, from the RFC 6979 A.2.5 test vector.",
   "author": "APH Protocol Contributors",
   "authors": [],
-  "license": "Apache-2.0",
+  "license": "<$::License::Apache2_0>",
   "tags": ["aph", "example", "discovery", "dns-txt", "p256"],
   "framework": "n",
   "repository": null,

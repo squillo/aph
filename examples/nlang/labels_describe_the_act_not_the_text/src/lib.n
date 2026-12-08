@@ -10,26 +10,26 @@
   "@com::squillo/aph@0.1.0" {
     use { * },
     from: "../../../snapp/aph@0.1.0.nbin",
-    integrity: "sha256-125e2d3a19920a1d4ef7b3d7b96984214957907c76e72d077db965986dd088ea"
+    integrity: "sha256-a7ffdb8f52dc5960e0331ae0c0ac313eb71ca6138c98b0e42d0b3fa31acfb958"
   }
 }
 
 mod * {
   #[test]
   fn the_act_is_a_first_contact() -> () {
-    let ac: ActClassification = { vocabularies: [{ name: "@com::squillo/aph_guardrails", version: "0.1.0", digest: "sha256-mhSlBjnzsw25+HiXcIJkijKokYkdf0CnUTj4xT0oWJc=" }], labels: ["first-contact", "payment-request", "outbound-email"] }
+    let ac: APH_SPEC::APH_ENVELOPE::ActClassification = { vocabularies: [{ name: "@com::squillo/aph_guardrails", version: "0.1.0", digest: "sha256-mhSlBjnzsw25+HiXcIJkijKokYkdf0CnUTj4xT0oWJc=" }], labels: ["first-contact", "payment-request", "outbound-email"] }
     assert_eq!(ac.labels[0], "first-contact")
   }
 
   #[test]
   fn and_a_payment_request() -> () {
-    let ac: ActClassification = { vocabularies: [{ name: "@com::squillo/aph_guardrails", version: "0.1.0", digest: "sha256-mhSlBjnzsw25+HiXcIJkijKokYkdf0CnUTj4xT0oWJc=" }], labels: ["first-contact", "payment-request", "outbound-email"] }
+    let ac: APH_SPEC::APH_ENVELOPE::ActClassification = { vocabularies: [{ name: "@com::squillo/aph_guardrails", version: "0.1.0", digest: "sha256-mhSlBjnzsw25+HiXcIJkijKokYkdf0CnUTj4xT0oWJc=" }], labels: ["first-contact", "payment-request", "outbound-email"] }
     assert_eq!(ac.labels[1], "payment-request")
   }
 
   #[test]
   fn which_is_why_the_policy_asked() -> () {
-    let p: PolicyDescriptor = { decision: "AskEveryTime", matched_scope: "per-recipient", act_chain: ["human_present_request", "policy_evaluation", "human_approval", "notarize"] }
+    let p: APH_SPEC::APH_ENVELOPE::PolicyDescriptor = { decision: "AskEveryTime", matched_scope: "per-recipient", act_chain: ["human_present_request", "policy_evaluation", "human_approval", "notarize"] }
     assert_eq!(p.decision, "AskEveryTime")
   }
 }

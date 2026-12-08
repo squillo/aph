@@ -5,7 +5,7 @@
   "description": "A delegation mandate that authorizes one agent on one channel for six months, with both the principal and the notary signing.",
   "author": "APH Protocol Contributors",
   "authors": [],
-  "license": "Apache-2.0",
+  "license": "<$::License::Apache2_0>",
   "tags": ["aph", "example", "delegation-mandate"],
   "framework": "n",
   "repository": null,

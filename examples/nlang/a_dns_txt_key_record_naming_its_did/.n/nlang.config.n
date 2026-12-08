@@ -5,7 +5,7 @@
   "description": "A DNS TXT key record that carries the notary's DID, tying the DNS surface to the did:web document that must agree with it.",
   "author": "APH Protocol Contributors",
   "authors": [],
-  "license": "Apache-2.0",
+  "license": "<$::License::Apache2_0>",
   "tags": ["aph", "example", "discovery", "dns-txt", "did"],
   "framework": "n",
   "repository": null,

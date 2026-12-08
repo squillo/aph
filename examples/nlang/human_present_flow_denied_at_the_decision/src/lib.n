@@ -9,7 +9,7 @@
   "@com::squillo/aph@0.1.0" {
     use { * },
     from: "../../../snapp/aph@0.1.0.nbin",
-    integrity: "sha256-125e2d3a19920a1d4ef7b3d7b96984214957907c76e72d077db965986dd088ea"
+    integrity: "sha256-a7ffdb8f52dc5960e0331ae0c0ac313eb71ca6138c98b0e42d0b3fa31acfb958"
   }
 }
 
@@ -22,13 +22,13 @@ mod * {
 
   #[test]
   fn the_policy_asked_first() -> () {
-    let p: PolicyDescriptor = { decision: "AskEveryTime", matched_scope: "per-recipient", act_chain: ["human_present_request", "policy_evaluation", "human_denial"] }
+    let p: APH_SPEC::APH_ENVELOPE::PolicyDescriptor = { decision: "AskEveryTime", matched_scope: "per-recipient", act_chain: ["human_present_request", "policy_evaluation", "human_denial"] }
     assert_eq!(p.act_chain[2], "human_denial")
   }
 
   #[test]
   fn the_preview_is_what_the_human_saw() -> () {
-    let c: CommunicationDescriptor = { content_class: "New", body_sha256: "d9aa4b536770b4af57b9935585760a6266120ce90d71c1108a8ca50fb240173a", body_size: 56, preview_lines: 1, preview: "Hi, I noticed you left a review. Could we talk about it?" }
+    let c: APH_SPEC::APH_ENVELOPE::CommunicationDescriptor = { content_class: "New", body_sha256: "d9aa4b536770b4af57b9935585760a6266120ce90d71c1108a8ca50fb240173a", body_size: 56, preview_lines: 1, preview: "Hi, I noticed you left a review. Could we talk about it?" }
     assert_eq!(c.preview_lines, 1)
   }
 }

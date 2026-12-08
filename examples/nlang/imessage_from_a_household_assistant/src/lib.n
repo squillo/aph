@@ -9,14 +9,14 @@
   "@com::squillo/aph@0.1.0" {
     use { * },
     from: "../../../snapp/aph@0.1.0.nbin",
-    integrity: "sha256-125e2d3a19920a1d4ef7b3d7b96984214957907c76e72d077db965986dd088ea"
+    integrity: "sha256-a7ffdb8f52dc5960e0331ae0c0ac313eb71ca6138c98b0e42d0b3fa31acfb958"
   }
 }
 
 mod * {
   #[test]
   fn the_message_is_a_dm_over_imessage() -> () {
-    let e: NotarizationEnvelope = {
+    let e: APH_SPEC::APH_ENVELOPE::NotarizationEnvelope = {
       aph_version: "0.1",
       context: ["https://www.w3.org/ns/credentials/v2"],
       type: ["VerifiableCredential", "AgentSendAuthorizationCredential"],
@@ -41,13 +41,13 @@ mod * {
 
   #[test]
   fn the_principal_is_a_person_with_a_display_name() -> () {
-    let h: HumanPrincipalRef = { id: "did:web:example.org:households:okafor:hana", display_name: "Hana Okafor" }
+    let h: APH_SPEC::APH_ENVELOPE::HumanPrincipalRef = { id: "did:web:example.org:households:okafor:hana", display_name: "Hana Okafor" }
     assert_eq!(h.display_name, "Hana Okafor")
   }
 
   #[test]
   fn the_agent_carries_its_own_version() -> () {
-    let a: AgentRef = { id: "did:web:example.org:agents:household-okafor", display_name: "Household Assistant", version: "0.6.0" }
+    let a: APH_SPEC::APH_ENVELOPE::AgentRef = { id: "did:web:example.org:agents:household-okafor", display_name: "Household Assistant", version: "0.6.0" }
     assert_eq!(a.version, "0.6.0")
   }
 }

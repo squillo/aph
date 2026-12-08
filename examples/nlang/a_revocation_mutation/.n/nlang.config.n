@@ -5,7 +5,7 @@
   "description": "A linked vault mutation of kind Revoke: withdrawing a grant, the one variant with no fields of its own.",
   "author": "APH Protocol Contributors",
   "authors": [],
-  "license": "Apache-2.0",
+  "license": "<$::License::Apache2_0>",
   "tags": ["aph", "example", "vault-mutation", "revoke"],
   "framework": "n",
   "repository": null,

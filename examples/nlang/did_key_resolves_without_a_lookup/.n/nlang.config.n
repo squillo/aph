@@ -5,7 +5,7 @@
   "description": "A notary identified by did:key: the public key is inside the identifier, so verification needs no network at all.",
   "author": "APH Protocol Contributors",
   "authors": [],
-  "license": "Apache-2.0",
+  "license": "<$::License::Apache2_0>",
   "tags": ["aph", "example", "discovery", "did-key"],
   "framework": "n",
   "repository": null,

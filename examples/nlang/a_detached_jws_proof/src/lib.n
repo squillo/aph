@@ -10,26 +10,26 @@
   "@com::squillo/aph@0.1.0" {
     use { * },
     from: "../../../snapp/aph@0.1.0.nbin",
-    integrity: "sha256-125e2d3a19920a1d4ef7b3d7b96984214957907c76e72d077db965986dd088ea"
+    integrity: "sha256-a7ffdb8f52dc5960e0331ae0c0ac313eb71ca6138c98b0e42d0b3fa31acfb958"
   }
 }
 
 mod * {
   #[test]
   fn the_type_is_json_web_signature() -> () {
-    let p: EnvelopeProof = { type: "JsonWebSignature2020", verification_method: "did:key:zDnaerGBD7Zxzau2fdfEFaaaTDYBu5XEBYdGV2BmERp3MDSov#zDnaerGBD7Zxzau2fdfEFaaaTDYBu5XEBYdGV2BmERp3MDSov", created: "2026-05-21T00:00:01Z", proof_purpose: "assertionMethod", proof_value: "eyJhbGciOiJFUzI1NiIsImI2NCI6ZmFsc2UsImNyaXQiOlsiYjY0Il19..MEUCIQDx7a2Jk4Lq9VbN3sYtRf6Wg1Hc8ZoPeUi5vA0mKd2TqgIgB7fXyN4cLsR9wQhZ2eJpM6kVt1oGaD3uE8nS5rY0bIc" }
+    let p: APH_SPEC::APH_ENVELOPE::EnvelopeProof = { type: "JsonWebSignature2020", verification_method: "did:key:zDnaerGBD7Zxzau2fdfEFaaaTDYBu5XEBYdGV2BmERp3MDSov#zDnaerGBD7Zxzau2fdfEFaaaTDYBu5XEBYdGV2BmERp3MDSov", created: "2026-05-21T00:00:01Z", proof_purpose: "assertionMethod", proof_value: "eyJhbGciOiJFUzI1NiIsImI2NCI6ZmFsc2UsImNyaXQiOlsiYjY0Il19..MEUCIQDx7a2Jk4Lq9VbN3sYtRf6Wg1Hc8ZoPeUi5vA0mKd2TqgIgB7fXyN4cLsR9wQhZ2eJpM6kVt1oGaD3uE8nS5rY0bIc" }
     assert_eq!(p.type, "JsonWebSignature2020")
   }
 
   #[test]
   fn the_key_is_the_p256_test_vector() -> () {
-    let p: EnvelopeProof = { type: "JsonWebSignature2020", verification_method: "did:key:zDnaerGBD7Zxzau2fdfEFaaaTDYBu5XEBYdGV2BmERp3MDSov#zDnaerGBD7Zxzau2fdfEFaaaTDYBu5XEBYdGV2BmERp3MDSov", created: "2026-05-21T00:00:01Z", proof_purpose: "assertionMethod", proof_value: "eyJhbGciOiJFUzI1NiIsImI2NCI6ZmFsc2UsImNyaXQiOlsiYjY0Il19..MEUCIQDx7a2Jk4Lq9VbN3sYtRf6Wg1Hc8ZoPeUi5vA0mKd2TqgIgB7fXyN4cLsR9wQhZ2eJpM6kVt1oGaD3uE8nS5rY0bIc" }
+    let p: APH_SPEC::APH_ENVELOPE::EnvelopeProof = { type: "JsonWebSignature2020", verification_method: "did:key:zDnaerGBD7Zxzau2fdfEFaaaTDYBu5XEBYdGV2BmERp3MDSov#zDnaerGBD7Zxzau2fdfEFaaaTDYBu5XEBYdGV2BmERp3MDSov", created: "2026-05-21T00:00:01Z", proof_purpose: "assertionMethod", proof_value: "eyJhbGciOiJFUzI1NiIsImI2NCI6ZmFsc2UsImNyaXQiOlsiYjY0Il19..MEUCIQDx7a2Jk4Lq9VbN3sYtRf6Wg1Hc8ZoPeUi5vA0mKd2TqgIgB7fXyN4cLsR9wQhZ2eJpM6kVt1oGaD3uE8nS5rY0bIc" }
     assert_eq!(p.verification_method, "did:key:zDnaerGBD7Zxzau2fdfEFaaaTDYBu5XEBYdGV2BmERp3MDSov#zDnaerGBD7Zxzau2fdfEFaaaTDYBu5XEBYdGV2BmERp3MDSov")
   }
 
   #[test]
   fn the_value_is_a_detached_compact_jws() -> () {
-    let p: EnvelopeProof = { type: "JsonWebSignature2020", verification_method: "did:key:zDnaerGBD7Zxzau2fdfEFaaaTDYBu5XEBYdGV2BmERp3MDSov#zDnaerGBD7Zxzau2fdfEFaaaTDYBu5XEBYdGV2BmERp3MDSov", created: "2026-05-21T00:00:01Z", proof_purpose: "assertionMethod", proof_value: "eyJhbGciOiJFUzI1NiIsImI2NCI6ZmFsc2UsImNyaXQiOlsiYjY0Il19..MEUCIQDx7a2Jk4Lq9VbN3sYtRf6Wg1Hc8ZoPeUi5vA0mKd2TqgIgB7fXyN4cLsR9wQhZ2eJpM6kVt1oGaD3uE8nS5rY0bIc" }
+    let p: APH_SPEC::APH_ENVELOPE::EnvelopeProof = { type: "JsonWebSignature2020", verification_method: "did:key:zDnaerGBD7Zxzau2fdfEFaaaTDYBu5XEBYdGV2BmERp3MDSov#zDnaerGBD7Zxzau2fdfEFaaaTDYBu5XEBYdGV2BmERp3MDSov", created: "2026-05-21T00:00:01Z", proof_purpose: "assertionMethod", proof_value: "eyJhbGciOiJFUzI1NiIsImI2NCI6ZmFsc2UsImNyaXQiOlsiYjY0Il19..MEUCIQDx7a2Jk4Lq9VbN3sYtRf6Wg1Hc8ZoPeUi5vA0mKd2TqgIgB7fXyN4cLsR9wQhZ2eJpM6kVt1oGaD3uE8nS5rY0bIc" }
     assert_eq!(p.proof_value, "eyJhbGciOiJFUzI1NiIsImI2NCI6ZmFsc2UsImNyaXQiOlsiYjY0Il19..MEUCIQDx7a2Jk4Lq9VbN3sYtRf6Wg1Hc8ZoPeUi5vA0mKd2TqgIgB7fXyN4cLsR9wQhZ2eJpM6kVt1oGaD3uE8nS5rY0bIc")
   }
 }

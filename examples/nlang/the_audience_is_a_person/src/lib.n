@@ -9,26 +9,26 @@
   "@com::squillo/aph@0.1.0" {
     use { * },
     from: "../../../snapp/aph@0.1.0.nbin",
-    integrity: "sha256-125e2d3a19920a1d4ef7b3d7b96984214957907c76e72d077db965986dd088ea"
+    integrity: "sha256-a7ffdb8f52dc5960e0331ae0c0ac313eb71ca6138c98b0e42d0b3fa31acfb958"
   }
 }
 
 mod * {
   #[test]
   fn the_audience_is_one_identity() -> () {
-    let a: Audience = { id: "did:web:example.com:people:dev-chen" }
+    let a: APH_SPEC::APH_ENVELOPE::Audience = { id: "did:web:example.com:people:dev-chen" }
     assert_eq!(a.id, "did:web:example.com:people:dev-chen")
   }
 
   #[test]
   fn the_channel_agrees_the_recipient_is_human() -> () {
-    let ch: ChannelDescriptor = { kind: "slack", recipient_addressing: ["C04HLCU7MEMBERS"], recipient_class: "Human" }
+    let ch: APH_SPEC::APH_ENVELOPE::ChannelDescriptor = { kind: "slack", recipient_addressing: ["C04HLCU7MEMBERS"], recipient_class: "Human" }
     assert_eq!(ch.recipient_class, "Human")
   }
 
   #[test]
   fn the_principal_is_someone_else() -> () {
-    let h: HumanPrincipalRef = { id: "did:web:example.com:people:maria-delgado", display_name: "Maria Delgado" }
+    let h: APH_SPEC::APH_ENVELOPE::HumanPrincipalRef = { id: "did:web:example.com:people:maria-delgado", display_name: "Maria Delgado" }
     assert_eq!(h.id, "did:web:example.com:people:maria-delgado")
   }
 }

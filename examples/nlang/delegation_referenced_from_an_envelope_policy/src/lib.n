@@ -9,26 +9,26 @@
   "@com::squillo/aph@0.1.0" {
     use { * },
     from: "../../../snapp/aph@0.1.0.nbin",
-    integrity: "sha256-125e2d3a19920a1d4ef7b3d7b96984214957907c76e72d077db965986dd088ea"
+    integrity: "sha256-a7ffdb8f52dc5960e0331ae0c0ac313eb71ca6138c98b0e42d0b3fa31acfb958"
   }
 }
 
 mod * {
   #[test]
   fn the_delegation_has_an_id() -> () {
-    let d: DelegationMandate = { id: "urn:uuid:8a0b1c2d-3e4f-4a5b-9c6d-7e8f9a0b1c2d", human_principal_did: "did:web:example.org:households:okafor:hana", agent_did: "did:web:example.org:agents:household-okafor", allowed_channels: ["imessage"], allowed_recipient_classes: ["Human"], valid_from: "2026-01-01T00:00:00Z", valid_until: "2027-01-01T00:00:00Z", principal_signature: "z2VbNmKj8LpOy5TgHs3FdAq9ZcXv7BnMk4Jl6Gh2FdSa1QwErTy3UiOp5AsDfGh7JkLz9XcVbNm0QwErTy", notary_signature: "z4Jl6Gh2FdSa1QwErTy3UiOp5AsDfGh7JkLz9XcVbNm0QwErTy2VbNmKj8LpOy5TgHs3FdAq9ZcXv7BnMk" }
+    let d: APH_SPEC::APH_MANDATES::DelegationMandate = { id: "urn:uuid:8a0b1c2d-3e4f-4a5b-9c6d-7e8f9a0b1c2d", human_principal_did: "did:web:example.org:households:okafor:hana", agent_did: "did:web:example.org:agents:household-okafor", allowed_channels: ["imessage"], allowed_recipient_classes: ["Human"], valid_from: "2026-01-01T00:00:00Z", valid_until: "2027-01-01T00:00:00Z", principal_signature: "z2VbNmKj8LpOy5TgHs3FdAq9ZcXv7BnMk4Jl6Gh2FdSa1QwErTy3UiOp5AsDfGh7JkLz9XcVbNm0QwErTy", notary_signature: "z4Jl6Gh2FdSa1QwErTy3UiOp5AsDfGh7JkLz9XcVbNm0QwErTy2VbNmKj8LpOy5TgHs3FdAq9ZcXv7BnMk" }
     assert_eq!(d.id, "urn:uuid:8a0b1c2d-3e4f-4a5b-9c6d-7e8f9a0b1c2d")
   }
 
   #[test]
   fn the_policy_names_that_id() -> () {
-    let p: PolicyDescriptor = { decision: "AlwaysAllow", matched_scope: "per-recipient", delegation_mandate_id: "urn:uuid:8a0b1c2d-3e4f-4a5b-9c6d-7e8f9a0b1c2d", act_chain: ["standing_mandate", "policy_evaluation", "notarize"] }
+    let p: APH_SPEC::APH_ENVELOPE::PolicyDescriptor = { decision: "AlwaysAllow", matched_scope: "per-recipient", delegation_mandate_id: "urn:uuid:8a0b1c2d-3e4f-4a5b-9c6d-7e8f9a0b1c2d", act_chain: ["standing_mandate", "policy_evaluation", "notarize"] }
     assert_eq!(p.delegation_mandate_id, "urn:uuid:8a0b1c2d-3e4f-4a5b-9c6d-7e8f9a0b1c2d")
   }
 
   #[test]
   fn the_act_chain_starts_from_the_standing_mandate() -> () {
-    let p: PolicyDescriptor = { decision: "AlwaysAllow", matched_scope: "per-recipient", delegation_mandate_id: "urn:uuid:8a0b1c2d-3e4f-4a5b-9c6d-7e8f9a0b1c2d", act_chain: ["standing_mandate", "policy_evaluation", "notarize"] }
+    let p: APH_SPEC::APH_ENVELOPE::PolicyDescriptor = { decision: "AlwaysAllow", matched_scope: "per-recipient", delegation_mandate_id: "urn:uuid:8a0b1c2d-3e4f-4a5b-9c6d-7e8f9a0b1c2d", act_chain: ["standing_mandate", "policy_evaluation", "notarize"] }
     assert_eq!(p.act_chain[0], "standing_mandate")
   }
 }

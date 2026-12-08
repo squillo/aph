@@ -5,7 +5,7 @@
   "description": "An envelope presented after its own valid_until: MandateExpired under the validity-window code, not revocation.",
   "author": "APH Protocol Contributors",
   "authors": [],
-  "license": "Apache-2.0",
+  "license": "<$::License::Apache2_0>",
   "tags": ["aph", "example", "error", "validity"],
   "framework": "n",
   "repository": null,

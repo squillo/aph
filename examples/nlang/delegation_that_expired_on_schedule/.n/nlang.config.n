@@ -5,7 +5,7 @@
   "description": "A delegation mandate whose window has closed; a later send fails with MandateExpired, which is scheduled expiry and not revocation.",
   "author": "APH Protocol Contributors",
   "authors": [],
-  "license": "Apache-2.0",
+  "license": "<$::License::Apache2_0>",
   "tags": ["aph", "example", "delegation-mandate", "expired"],
   "framework": "n",
   "repository": null,

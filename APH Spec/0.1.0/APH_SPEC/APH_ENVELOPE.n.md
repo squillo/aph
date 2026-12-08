@@ -39,7 +39,7 @@ Verifiable Credential to generic tooling. `issuer` names the notary whose
 key verifies the proof, which is where key discovery starts.
 
 ```nlang
-mod blocks NotarizationEnvelope {
+pub blocks NotarizationEnvelope {
   props {
     aph_version: str,
     // Wire: `@context`.
@@ -67,7 +67,7 @@ mod blocks NotarizationEnvelope {
 channel, under which policy, attested by which notary (§7.1.2).
 
 ```nlang
-mod blocks CredentialSubject {
+pub blocks CredentialSubject {
   props {
     human_principal: HumanPrincipalRef,
     agent: AgentRef,
@@ -102,7 +102,7 @@ members ARE the coordinates, channel-shaped and compared member-by-member by
 vendor's coordinate a protocol break.
 
 ```nlang
-mod blocks Audience {
+pub blocks Audience {
   props {
     id: str,
     #[optional(true)]
@@ -125,18 +125,18 @@ It is what makes the reference checkable: without it a citation points at
 whatever the publisher serves today.
 
 ```nlang
-mod blocks ActClassification {
+pub blocks ActClassification {
   props {
     // `Directional` is this bundle's ordered-list idiom, as `@context` and
     // `act_chain` already use — not a second spelling for the same thing.
     // Fold order is meaningful for `vocabularies`: a verdict folded from a
     // base and an overlay names both, in the order they were applied.
-    vocabularies: Directional<VocabularyRef>,
+    vocabularies: Directional<$::APH_SPEC::APH_ENVELOPE::VocabularyRef>,
     labels: Directional<str>,
   }
 }
 
-mod blocks VocabularyRef {
+pub blocks VocabularyRef {
   props {
     name: str,
     version: str,
@@ -151,7 +151,7 @@ The person on whose behalf the agent acted (§7.1.3). `display_name` exists
 for consent prompts and audit logs, where a bare DID would be unreadable.
 
 ```nlang
-mod blocks HumanPrincipalRef {
+pub blocks HumanPrincipalRef {
   props {
     // DID of the human principal.
     id: str,
@@ -167,7 +167,7 @@ optional because not every agent publishes an A2A Agent Card, and requiring
 one would exclude agents that are otherwise perfectly notarizable.
 
 ```nlang
-mod blocks AgentRef {
+pub blocks AgentRef {
   props {
     // DID of the agent, typically `did:web:`.
     id: str,
@@ -188,7 +188,7 @@ addressing sub-fields they do not recognize — the strict-parsing rule
 applies to envelope-level fields, not to this payload.
 
 ```nlang
-mod blocks ChannelDescriptor {
+pub blocks ChannelDescriptor {
   props {
     kind: str,
     recipient_addressing: Positional,
@@ -211,7 +211,7 @@ reused to authorize different content. A mismatch is `APH_E009`.
 at decision time rather than approving an opaque hash.
 
 ```nlang
-mod blocks CommunicationDescriptor {
+pub blocks CommunicationDescriptor {
   props {
     content_class: str,
     // SHA-256 of the body: 64 lowercase hex characters.
@@ -253,7 +253,7 @@ checks — the human's `principal_signature`, the granted scope, the validity
 window — offline and dependency-free (§7.1.7.1).
 
 ```nlang
-mod blocks PolicyDescriptor {
+pub blocks PolicyDescriptor {
   props {
     decision: str,
     matched_scope: str,
@@ -266,7 +266,7 @@ mod blocks PolicyDescriptor {
     // without a fetch. SHOULD be present whenever
     // `delegation_mandate_id` is.
     #[optional(true)]
-    delegation_mandate: $::*::DelegationMandate,
+    delegation_mandate: $::APH_SPEC::APH_MANDATES::DelegationMandate,
     act_chain: Directional<str>,
   }
 }
@@ -279,7 +279,7 @@ Which notary decided, when, and how long it took (§7.1.8).
 milliseconds is unlikely to have involved a human reading anything.
 
 ```nlang
-mod blocks NotarizationMetadata {
+pub blocks NotarizationMetadata {
   props {
     notary_service: NotaryServiceRef,
     // RFC 3339 decision timestamp.
@@ -302,7 +302,7 @@ proves nothing on its own — an attestation attests what was *published*,
 never what is *running* (§15.7).
 
 ```nlang
-mod blocks NotaryServiceRef {
+pub blocks NotaryServiceRef {
   props {
     id: str,
     name: str,
@@ -322,7 +322,7 @@ This is how a single agent action can carry both a payment authorization and
 a communication authorization while keeping them separately signed.
 
 ```nlang
-mod blocks LinkedMandate {
+pub blocks LinkedMandate {
   props {
     // URI of an AP2 IntentMandate.
     #[optional(true)]
@@ -387,7 +387,7 @@ intermediary can rearrange; the notary proof naming the principal proof's
 `id` is the binding a verifier checks (§7.1.11).
 
 ```nlang
-mod blocks EnvelopeProof {
+pub blocks EnvelopeProof {
   props {
     // Present when `proof` is a chain; a lone proof links to nothing.
     #[optional(true)]
@@ -425,7 +425,7 @@ notarizing device before an on-device model produced the communication
 (§7.5.1).
 
 ```nlang
-mod blocks AppleAurAcceptanceClaim {
+pub blocks AppleAurAcceptanceClaim {
   props {
     user_id: str,
     device_id: str,
@@ -448,8 +448,8 @@ their own container beside the mandate and the prop references them by
 qualified path.
 
 ```nlang
-mod blocks VaultMutation {
-  enum VaultMutationKind {
+pub blocks VaultMutation {
+  pub enum VaultMutationKind {
     WriteInto { dest_vault_id: str },
     ShareFrom { src_vault_id: str },
     CrossVaultPromote { artifact_id: str },
@@ -466,9 +466,9 @@ camelCase. That asymmetry is deliberate: it is the deployed wire shape, and
 re-canonicalizing an already-signed envelope must not change its bytes.
 
 ```nlang
-mod blocks VaultMutationMandate {
+pub blocks VaultMutationMandate {
   props {
-    kind: $::*::VaultMutation::VaultMutationKind,
+    kind: $::APH_SPEC::APH_ENVELOPE::VaultMutation::VaultMutationKind,
     grant_scope_id: str,
     #[optional(true)]
     ap2_signed_payload_b64: str,

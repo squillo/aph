@@ -5,7 +5,7 @@
   "description": "The smallest valid DNS TXT key record: a version tag, an algorithm, and the public key, nothing optional present.",
   "author": "APH Protocol Contributors",
   "authors": [],
-  "license": "Apache-2.0",
+  "license": "<$::License::Apache2_0>",
   "tags": ["aph", "example", "discovery", "dns-txt"],
   "framework": "n",
   "repository": null,

@@ -5,7 +5,7 @@
   "description": "An Audience that is an agent's did:key, with the channel descriptor's recipient class saying Agent.",
   "author": "APH Protocol Contributors",
   "authors": [],
-  "license": "Apache-2.0",
+  "license": "<$::License::Apache2_0>",
   "tags": ["aph", "example", "audience", "agent"],
   "framework": "n",
   "repository": null,

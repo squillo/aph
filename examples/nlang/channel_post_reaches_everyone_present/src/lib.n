@@ -9,26 +9,26 @@
   "@com::squillo/aph@0.1.0" {
     use { * },
     from: "../../../snapp/aph@0.1.0.nbin",
-    integrity: "sha256-125e2d3a19920a1d4ef7b3d7b96984214957907c76e72d077db965986dd088ea"
+    integrity: "sha256-a7ffdb8f52dc5960e0331ae0c0ac313eb71ca6138c98b0e42d0b3fa31acfb958"
   }
 }
 
 mod * {
   #[test]
   fn a_channel_post_uses_the_channel_class() -> () {
-    let c: CommunicationDescriptor = { content_class: "Channel", body_sha256: "521b6b1996e665c4f49054800f76e3e20c5c3ba190e6b907ec310f9459e20e8c", body_size: 108, preview_lines: 1, preview: "Heads up: the staging database is being resized at 22:00 UTC tonight. Expect about ten minutes of read-only." }
+    let c: APH_SPEC::APH_ENVELOPE::CommunicationDescriptor = { content_class: "Channel", body_sha256: "521b6b1996e665c4f49054800f76e3e20c5c3ba190e6b907ec310f9459e20e8c", body_size: 108, preview_lines: 1, preview: "Heads up: the staging database is being resized at 22:00 UTC tonight. Expect about ten minutes of read-only." }
     assert_eq!(c.content_class, "Channel")
   }
 
   #[test]
   fn the_audience_is_the_group() -> () {
-    let a: Audience = { id: "did:web:example.com:eng:platform-team" }
+    let a: APH_SPEC::APH_ENVELOPE::Audience = { id: "did:web:example.com:eng:platform-team" }
     assert_eq!(a.id, "did:web:example.com:eng:platform-team")
   }
 
   #[test]
   fn the_room_is_addressed_once() -> () {
-    let ch: ChannelDescriptor = { kind: "discord", recipient_addressing: ["1187654321098765432"], recipient_class: "Human" }
+    let ch: APH_SPEC::APH_ENVELOPE::ChannelDescriptor = { kind: "discord", recipient_addressing: ["1187654321098765432"], recipient_class: "Human" }
     assert_eq!(ch.kind, "discord")
   }
 }

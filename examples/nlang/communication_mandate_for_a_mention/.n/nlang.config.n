@@ -5,7 +5,7 @@
   "description": "A communication mandate for a Mention: the channel is the recipient address, the class says a person is being interrupted.",
   "author": "APH Protocol Contributors",
   "authors": [],
-  "license": "Apache-2.0",
+  "license": "<$::License::Apache2_0>",
   "tags": ["aph", "example", "communication-mandate", "mention"],
   "framework": "n",
   "repository": null,

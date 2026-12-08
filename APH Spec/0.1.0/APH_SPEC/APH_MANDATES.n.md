@@ -46,7 +46,7 @@ mandate lapses. That is why the specification recommends short windows,
 hours to days rather than weeks to months.
 
 ```nlang
-mod blocks DelegationMandate {
+pub blocks DelegationMandate {
   props {
     // `urn:uuid:` mandate identifier.
     id: str,
@@ -99,7 +99,7 @@ only by convention — it authorizes one specific body, not any body. The
 specification recommends a five-minute `expires_at`.
 
 ```nlang
-mod blocks CommunicationMandate {
+pub blocks CommunicationMandate {
   props {
     id: str,
     #[optional(true)]

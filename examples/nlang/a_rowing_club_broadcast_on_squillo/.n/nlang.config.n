@@ -5,7 +5,7 @@
   "description": "A Squillo channel broadcast with the audience bound to the channel itself through channel_binding.",
   "author": "APH Protocol Contributors",
   "authors": [],
-  "license": "Apache-2.0",
+  "license": "<$::License::Apache2_0>",
   "tags": ["aph", "example", "envelope", "squillo"],
   "framework": "n",
   "repository": null,

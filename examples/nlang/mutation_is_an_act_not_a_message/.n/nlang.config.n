@@ -5,7 +5,7 @@
   "description": "A Mutation class communication: the notarized act is a vault write, carried as a linked vault mutation mandate rather than prose.",
   "author": "APH Protocol Contributors",
   "authors": [],
-  "license": "Apache-2.0",
+  "license": "<$::License::Apache2_0>",
   "tags": ["aph", "example", "content-class", "mutation", "vault"],
   "framework": "n",
   "repository": null,

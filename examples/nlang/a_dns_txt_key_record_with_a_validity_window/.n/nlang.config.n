@@ -5,7 +5,7 @@
   "description": "A DNS TXT key record with notBefore and notAfter: a key that is published ahead of use and retired on a date.",
   "author": "APH Protocol Contributors",
   "authors": [],
-  "license": "Apache-2.0",
+  "license": "<$::License::Apache2_0>",
   "tags": ["aph", "example", "discovery", "dns-txt", "window"],
   "framework": "n",
   "repository": null,

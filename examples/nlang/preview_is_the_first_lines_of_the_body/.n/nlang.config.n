@@ -5,7 +5,7 @@
   "description": "A three-line body with a two-line preview: preview_lines counts the lines shown, while digest and size cover the whole body.",
   "author": "APH Protocol Contributors",
   "authors": [],
-  "license": "Apache-2.0",
+  "license": "<$::License::Apache2_0>",
   "tags": ["aph", "example", "communication", "preview"],
   "framework": "n",
   "repository": null,

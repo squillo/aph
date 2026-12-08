@@ -5,7 +5,7 @@
   "description": "matched_scope per-channel: the rule that decided was written for the channel, and would apply to any recipient on it.",
   "author": "APH Protocol Contributors",
   "authors": [],
-  "license": "Apache-2.0",
+  "license": "<$::License::Apache2_0>",
   "tags": ["aph", "example", "policy", "scope"],
   "framework": "n",
   "repository": null,

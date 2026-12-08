@@ -5,7 +5,7 @@
   "description": "A delegation mandate whose allowed_recipient_classes names Human only, so agent-to-agent traffic is outside its authority.",
   "author": "APH Protocol Contributors",
   "authors": [],
-  "license": "Apache-2.0",
+  "license": "<$::License::Apache2_0>",
   "tags": ["aph", "example", "delegation-mandate", "recipient-class"],
   "framework": "n",
   "repository": null,

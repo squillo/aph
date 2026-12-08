@@ -5,7 +5,7 @@
   "description": "A communication mandate issued under a rate-limited delegation: the mandate itself is per message, the limit lives one level up.",
   "author": "APH Protocol Contributors",
   "authors": [],
-  "license": "Apache-2.0",
+  "license": "<$::License::Apache2_0>",
   "tags": ["aph", "example", "communication-mandate", "rate-limit"],
   "framework": "n",
   "repository": null,

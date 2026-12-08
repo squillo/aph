@@ -32,9 +32,9 @@ the load order made visible — the dependency is real, not stylistic.
 ## Module Declarations
 
 ```nlang
-mod APH {};
-mod APH_PROTOCOL {};
-mod APH_MANDATES {};
-mod APH_ENVELOPE {};
+pub mod APH {};
+pub mod APH_PROTOCOL {};
+pub mod APH_MANDATES {};
+pub mod APH_ENVELOPE {};
 mod APH_TESTS {};
 ```

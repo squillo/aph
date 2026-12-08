@@ -5,7 +5,7 @@
   "description": "A Google Chat post to a whole staff space, a Channel class message the owner approves each time.",
   "author": "APH Protocol Contributors",
   "authors": [],
-  "license": "Apache-2.0",
+  "license": "<$::License::Apache2_0>",
   "tags": ["aph", "example", "envelope", "google-chat"],
   "framework": "n",
   "repository": null,

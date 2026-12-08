@@ -5,7 +5,7 @@
   "description": "A delegation mandate for the service channel with Agent as the only recipient class: machine traffic, never a person.",
   "author": "APH Protocol Contributors",
   "authors": [],
-  "license": "Apache-2.0",
+  "license": "<$::License::Apache2_0>",
   "tags": ["aph", "example", "delegation-mandate", "service", "agent"],
   "framework": "n",
   "repository": null,

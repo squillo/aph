@@ -9,14 +9,14 @@
   "@com::squillo/aph@0.1.0" {
     use { * },
     from: "../../../snapp/aph@0.1.0.nbin",
-    integrity: "sha256-125e2d3a19920a1d4ef7b3d7b96984214957907c76e72d077db965986dd088ea"
+    integrity: "sha256-a7ffdb8f52dc5960e0331ae0c0ac313eb71ca6138c98b0e42d0b3fa31acfb958"
   }
 }
 
 mod * {
   #[test]
   fn a_space_is_addressed_by_its_resource_name() -> () {
-    let e: NotarizationEnvelope = {
+    let e: APH_SPEC::APH_ENVELOPE::NotarizationEnvelope = {
       aph_version: "0.1",
       context: ["https://www.w3.org/ns/credentials/v2"],
       type: ["VerifiableCredential", "AgentSendAuthorizationCredential"],
@@ -41,13 +41,13 @@ mod * {
 
   #[test]
   fn a_post_to_everyone_is_the_channel_class() -> () {
-    let c: CommunicationDescriptor = { content_class: "Channel", body_sha256: "f6eb02a4edd4a643a152197603dc3c0428dd0ac5c57f0da0a7bfcecb146951c5", body_size: 103, preview_lines: 1, preview: "Staff: the Saturday author event moved to the back room. Doors at 6, chairs out by 5:30. Thank you all." }
+    let c: APH_SPEC::APH_ENVELOPE::CommunicationDescriptor = { content_class: "Channel", body_sha256: "f6eb02a4edd4a643a152197603dc3c0428dd0ac5c57f0da0a7bfcecb146951c5", body_size: 103, preview_lines: 1, preview: "Staff: the Saturday author event moved to the back room. Doors at 6, chairs out by 5:30. Thank you all." }
     assert_eq!(c.content_class, "Channel")
   }
 
   #[test]
   fn the_audience_is_a_group_not_a_person() -> () {
-    let a: Audience = { id: "did:web:example.com:shop:staff" }
+    let a: APH_SPEC::APH_ENVELOPE::Audience = { id: "did:web:example.com:shop:staff" }
     assert_eq!(a.id, "did:web:example.com:shop:staff")
   }
 }

@@ -9,14 +9,14 @@
   "@com::squillo/aph@0.1.0" {
     use { * },
     from: "../../../snapp/aph@0.1.0.nbin",
-    integrity: "sha256-125e2d3a19920a1d4ef7b3d7b96984214957907c76e72d077db965986dd088ea"
+    integrity: "sha256-a7ffdb8f52dc5960e0331ae0c0ac313eb71ca6138c98b0e42d0b3fa31acfb958"
   }
 }
 
 mod * {
   #[test]
   fn the_channel_is_addressed_by_its_snowflake() -> () {
-    let e: NotarizationEnvelope = {
+    let e: APH_SPEC::APH_ENVELOPE::NotarizationEnvelope = {
       aph_version: "0.1",
       context: ["https://www.w3.org/ns/credentials/v2"],
       type: ["VerifiableCredential", "AgentSendAuthorizationCredential"],
@@ -41,13 +41,13 @@ mod * {
 
   #[test]
   fn a_mention_is_its_own_content_class() -> () {
-    let c: CommunicationDescriptor = { content_class: "Mention", body_sha256: "e4c7fca8e450229613d14eb7aec5ad19039e0ea06e4d2e58e919dc1e002e4932", body_size: 108, preview_lines: 1, preview: "@Kenji the patch notes you asked about are pinned in #announcements; the save-file fix shipped this morning." }
+    let c: APH_SPEC::APH_ENVELOPE::CommunicationDescriptor = { content_class: "Mention", body_sha256: "e4c7fca8e450229613d14eb7aec5ad19039e0ea06e4d2e58e919dc1e002e4932", body_size: 108, preview_lines: 1, preview: "@Kenji the patch notes you asked about are pinned in #announcements; the save-file fix shipped this morning." }
     assert_eq!(c.content_class, "Mention")
   }
 
   #[test]
   fn the_audience_is_the_mentioned_member() -> () {
-    let a: Audience = { id: "did:web:example.com:community:kenji-watanabe" }
+    let a: APH_SPEC::APH_ENVELOPE::Audience = { id: "did:web:example.com:community:kenji-watanabe" }
     assert_eq!(a.id, "did:web:example.com:community:kenji-watanabe")
   }
 }

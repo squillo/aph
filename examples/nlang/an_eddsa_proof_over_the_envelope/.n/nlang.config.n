@@ -5,7 +5,7 @@
   "description": "A DataIntegrityProof under eddsa-jcs-2022: an Ed25519 key, JCS canonicalization, assertionMethod purpose, multibase value.",
   "author": "APH Protocol Contributors",
   "authors": [],
-  "license": "Apache-2.0",
+  "license": "<$::License::Apache2_0>",
   "tags": ["aph", "example", "proof", "eddsa"],
   "framework": "n",
   "repository": null,

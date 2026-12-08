@@ -9,26 +9,26 @@
   "@com::squillo/aph@0.1.0" {
     use { * },
     from: "../../../snapp/aph@0.1.0.nbin",
-    integrity: "sha256-125e2d3a19920a1d4ef7b3d7b96984214957907c76e72d077db965986dd088ea"
+    integrity: "sha256-a7ffdb8f52dc5960e0331ae0c0ac313eb71ca6138c98b0e42d0b3fa31acfb958"
   }
 }
 
 mod * {
   #[test]
   fn a_broadcast_uses_the_broadcast_class() -> () {
-    let c: CommunicationDescriptor = { content_class: "Broadcast", body_sha256: "b19089d6771f57ee168a7965e0e0cd6ebb61705ee410885449aabe123823db35", body_size: 103, preview_lines: 1, preview: "Boil-water advisory lifted for the Hillcrest zone as of 6:00 AM. Flush taps for two minutes before use." }
+    let c: APH_SPEC::APH_ENVELOPE::CommunicationDescriptor = { content_class: "Broadcast", body_sha256: "b19089d6771f57ee168a7965e0e0cd6ebb61705ee410885449aabe123823db35", body_size: 103, preview_lines: 1, preview: "Boil-water advisory lifted for the Hillcrest zone as of 6:00 AM. Flush taps for two minutes before use." }
     assert_eq!(c.content_class, "Broadcast")
   }
 
   #[test]
   fn the_audience_is_pinned_to_the_platform_and_channel() -> () {
-    let a: Audience = { id: "squillo:channel:hillcrest-water-notices", channel_binding: ["squillo", "hillcrest-water-notices"] }
+    let a: APH_SPEC::APH_ENVELOPE::Audience = { id: "squillo:channel:hillcrest-water-notices", channel_binding: ["squillo", "hillcrest-water-notices"] }
     assert_eq!(a.channel_binding[0], "squillo")
   }
 
   #[test]
   fn the_digest_covers_the_advisory_text() -> () {
-    let c: CommunicationDescriptor = { content_class: "Broadcast", body_sha256: "b19089d6771f57ee168a7965e0e0cd6ebb61705ee410885449aabe123823db35", body_size: 103, preview_lines: 1, preview: "Boil-water advisory lifted for the Hillcrest zone as of 6:00 AM. Flush taps for two minutes before use." }
+    let c: APH_SPEC::APH_ENVELOPE::CommunicationDescriptor = { content_class: "Broadcast", body_sha256: "b19089d6771f57ee168a7965e0e0cd6ebb61705ee410885449aabe123823db35", body_size: 103, preview_lines: 1, preview: "Boil-water advisory lifted for the Hillcrest zone as of 6:00 AM. Flush taps for two minutes before use." }
     assert_eq!(c.body_size, 103)
   }
 }

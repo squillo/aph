@@ -5,7 +5,7 @@
   "description": "A policy descriptor claiming PrincipalSigned over a single notary proof: the label is never trusted alone, the structure is checked.",
   "author": "APH Protocol Contributors",
   "authors": [],
-  "license": "Apache-2.0",
+  "license": "<$::License::Apache2_0>",
   "tags": ["aph", "example", "attestation", "refusal"],
   "framework": "n",
   "repository": null,

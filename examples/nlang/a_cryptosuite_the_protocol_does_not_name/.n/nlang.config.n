@@ -5,7 +5,7 @@
   "description": "A proof under a cryptosuite outside the two the protocol allows: UnsupportedAlgorithm, refused on the spot.",
   "author": "APH Protocol Contributors",
   "authors": [],
-  "license": "Apache-2.0",
+  "license": "<$::License::Apache2_0>",
   "tags": ["aph", "example", "error", "algorithm"],
   "framework": "n",
   "repository": null,

@@ -5,7 +5,7 @@
   "description": "The NeverAllow decision: the policy refused before any mandate, so the flow ends Denied and no envelope exists to show.",
   "author": "APH Protocol Contributors",
   "authors": [],
-  "license": "Apache-2.0",
+  "license": "<$::License::Apache2_0>",
   "tags": ["aph", "example", "policy", "never-allow"],
   "framework": "n",
   "repository": null,

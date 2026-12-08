@@ -5,7 +5,7 @@
   "description": "A Channel class communication: a post to everyone in the room, with a group identity as its audience.",
   "author": "APH Protocol Contributors",
   "authors": [],
-  "license": "Apache-2.0",
+  "license": "<$::License::Apache2_0>",
   "tags": ["aph", "example", "content-class", "channel"],
   "framework": "n",
   "repository": null,

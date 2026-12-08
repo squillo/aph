@@ -5,7 +5,7 @@
   "description": "The AskEveryTime decision: the human approved this send in person, which the act chain records and the latency reflects.",
   "author": "APH Protocol Contributors",
   "authors": [],
-  "license": "Apache-2.0",
+  "license": "<$::License::Apache2_0>",
   "tags": ["aph", "example", "policy", "ask-every-time"],
   "framework": "n",
   "repository": null,

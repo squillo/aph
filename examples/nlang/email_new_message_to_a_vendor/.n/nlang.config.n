@@ -5,7 +5,7 @@
   "description": "A new outbound email to a vendor, approved by the principal in the moment and notarized per recipient.",
   "author": "APH Protocol Contributors",
   "authors": [],
-  "license": "Apache-2.0",
+  "license": "<$::License::Apache2_0>",
   "tags": ["aph", "example", "envelope", "email"],
   "framework": "n",
   "repository": null,

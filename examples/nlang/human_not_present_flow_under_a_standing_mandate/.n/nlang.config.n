@@ -5,7 +5,7 @@
   "description": "The human-not-present flow: Drafted, MandateIssued, EnvelopeIssued, Delivered, with no decision state because the delegation already decided.",
   "author": "APH Protocol Contributors",
   "authors": [],
-  "license": "Apache-2.0",
+  "license": "<$::License::Apache2_0>",
   "tags": ["aph", "example", "flow", "human-not-present"],
   "framework": "n",
   "repository": null,

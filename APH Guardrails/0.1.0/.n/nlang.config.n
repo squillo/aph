@@ -5,7 +5,7 @@
   "description": "APH Guardrail Rosetta Stone: a shared, independently-resolvable vocabulary of agent-act, guard, and risk classifiers, so two agents from different organizations can agree what a phrase means without either one defining it",
   "author": "Scott Wyatt <scott@squillo.com>, APH Protocol Contributors",
   "authors": [],
-  "license": "Apache-2.0",
+  "license": "<$::License::Apache2_0>",
   "tags": [],
   "framework": "n",
   "repository": "https://github.com/squillo/aph",

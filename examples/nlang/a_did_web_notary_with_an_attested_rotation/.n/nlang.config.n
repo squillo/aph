@@ -5,7 +5,7 @@
   "description": "A NotaryServiceRef whose attested_digest and attestation_uri point at the predecessor-signed statement that introduced its current key.",
   "author": "APH Protocol Contributors",
   "authors": [],
-  "license": "Apache-2.0",
+  "license": "<$::License::Apache2_0>",
   "tags": ["aph", "example", "discovery", "did-web", "attestation"],
   "framework": "n",
   "repository": null,

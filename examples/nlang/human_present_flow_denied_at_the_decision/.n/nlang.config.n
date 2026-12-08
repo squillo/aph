@@ -5,7 +5,7 @@
   "description": "The human-present flow when the human says no: Drafted, PendingDecision, Denied, and nothing is issued.",
   "author": "APH Protocol Contributors",
   "authors": [],
-  "license": "Apache-2.0",
+  "license": "<$::License::Apache2_0>",
   "tags": ["aph", "example", "flow", "human-present", "denied"],
   "framework": "n",
   "repository": null,

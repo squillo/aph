@@ -9,26 +9,26 @@
   "@com::squillo/aph@0.1.0" {
     use { * },
     from: "../../../snapp/aph@0.1.0.nbin",
-    integrity: "sha256-125e2d3a19920a1d4ef7b3d7b96984214957907c76e72d077db965986dd088ea"
+    integrity: "sha256-a7ffdb8f52dc5960e0331ae0c0ac313eb71ca6138c98b0e42d0b3fa31acfb958"
   }
 }
 
 mod * {
   #[test]
   fn the_window_opens_at_ten_pm() -> () {
-    let d: DelegationMandate = { id: "urn:uuid:9b0c1d2e-3f4a-4b5c-8d6e-7f8a9b0c1d2e", human_principal_did: "did:web:example.com:dispatch:lee-nakamura", agent_did: "did:web:example.com:agents:night-cover", allowed_channels: ["slack", "service"], valid_from: "2026-10-01T22:00:00-05:00", valid_until: "2026-10-02T06:00:00-05:00", principal_signature: "z2VbNmKj8LpOy5TgHs3FdAq9ZcXv7BnMk4Jl6Gh2FdSa1QwErTy3UiOp5AsDfGh7JkLz9XcVbNm0QwErTy", notary_signature: "z4Jl6Gh2FdSa1QwErTy3UiOp5AsDfGh7JkLz9XcVbNm0QwErTy2VbNmKj8LpOy5TgHs3FdAq9ZcXv7BnMk" }
+    let d: APH_SPEC::APH_MANDATES::DelegationMandate = { id: "urn:uuid:9b0c1d2e-3f4a-4b5c-8d6e-7f8a9b0c1d2e", human_principal_did: "did:web:example.com:dispatch:lee-nakamura", agent_did: "did:web:example.com:agents:night-cover", allowed_channels: ["slack", "service"], valid_from: "2026-10-01T22:00:00-05:00", valid_until: "2026-10-02T06:00:00-05:00", principal_signature: "z2VbNmKj8LpOy5TgHs3FdAq9ZcXv7BnMk4Jl6Gh2FdSa1QwErTy3UiOp5AsDfGh7JkLz9XcVbNm0QwErTy", notary_signature: "z4Jl6Gh2FdSa1QwErTy3UiOp5AsDfGh7JkLz9XcVbNm0QwErTy2VbNmKj8LpOy5TgHs3FdAq9ZcXv7BnMk" }
     assert_eq!(d.valid_from, "2026-10-01T22:00:00-05:00")
   }
 
   #[test]
   fn and_closes_at_six_am() -> () {
-    let d: DelegationMandate = { id: "urn:uuid:9b0c1d2e-3f4a-4b5c-8d6e-7f8a9b0c1d2e", human_principal_did: "did:web:example.com:dispatch:lee-nakamura", agent_did: "did:web:example.com:agents:night-cover", allowed_channels: ["slack", "service"], valid_from: "2026-10-01T22:00:00-05:00", valid_until: "2026-10-02T06:00:00-05:00", principal_signature: "z2VbNmKj8LpOy5TgHs3FdAq9ZcXv7BnMk4Jl6Gh2FdSa1QwErTy3UiOp5AsDfGh7JkLz9XcVbNm0QwErTy", notary_signature: "z4Jl6Gh2FdSa1QwErTy3UiOp5AsDfGh7JkLz9XcVbNm0QwErTy2VbNmKj8LpOy5TgHs3FdAq9ZcXv7BnMk" }
+    let d: APH_SPEC::APH_MANDATES::DelegationMandate = { id: "urn:uuid:9b0c1d2e-3f4a-4b5c-8d6e-7f8a9b0c1d2e", human_principal_did: "did:web:example.com:dispatch:lee-nakamura", agent_did: "did:web:example.com:agents:night-cover", allowed_channels: ["slack", "service"], valid_from: "2026-10-01T22:00:00-05:00", valid_until: "2026-10-02T06:00:00-05:00", principal_signature: "z2VbNmKj8LpOy5TgHs3FdAq9ZcXv7BnMk4Jl6Gh2FdSa1QwErTy3UiOp5AsDfGh7JkLz9XcVbNm0QwErTy", notary_signature: "z4Jl6Gh2FdSa1QwErTy3UiOp5AsDfGh7JkLz9XcVbNm0QwErTy2VbNmKj8LpOy5TgHs3FdAq9ZcXv7BnMk" }
     assert_eq!(d.valid_until, "2026-10-02T06:00:00-05:00")
   }
 
   #[test]
   fn the_cover_agent_is_not_the_day_agent() -> () {
-    let d: DelegationMandate = { id: "urn:uuid:9b0c1d2e-3f4a-4b5c-8d6e-7f8a9b0c1d2e", human_principal_did: "did:web:example.com:dispatch:lee-nakamura", agent_did: "did:web:example.com:agents:night-cover", allowed_channels: ["slack", "service"], valid_from: "2026-10-01T22:00:00-05:00", valid_until: "2026-10-02T06:00:00-05:00", principal_signature: "z2VbNmKj8LpOy5TgHs3FdAq9ZcXv7BnMk4Jl6Gh2FdSa1QwErTy3UiOp5AsDfGh7JkLz9XcVbNm0QwErTy", notary_signature: "z4Jl6Gh2FdSa1QwErTy3UiOp5AsDfGh7JkLz9XcVbNm0QwErTy2VbNmKj8LpOy5TgHs3FdAq9ZcXv7BnMk" }
+    let d: APH_SPEC::APH_MANDATES::DelegationMandate = { id: "urn:uuid:9b0c1d2e-3f4a-4b5c-8d6e-7f8a9b0c1d2e", human_principal_did: "did:web:example.com:dispatch:lee-nakamura", agent_did: "did:web:example.com:agents:night-cover", allowed_channels: ["slack", "service"], valid_from: "2026-10-01T22:00:00-05:00", valid_until: "2026-10-02T06:00:00-05:00", principal_signature: "z2VbNmKj8LpOy5TgHs3FdAq9ZcXv7BnMk4Jl6Gh2FdSa1QwErTy3UiOp5AsDfGh7JkLz9XcVbNm0QwErTy", notary_signature: "z4Jl6Gh2FdSa1QwErTy3UiOp5AsDfGh7JkLz9XcVbNm0QwErTy2VbNmKj8LpOy5TgHs3FdAq9ZcXv7BnMk" }
     assert_eq!(d.agent_did, "did:web:example.com:agents:night-cover")
   }
 }

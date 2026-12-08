@@ -5,7 +5,7 @@
   "description": "A Discord mention from a game community helper agent under a per-channel standing mandate.",
   "author": "APH Protocol Contributors",
   "authors": [],
-  "license": "Apache-2.0",
+  "license": "<$::License::Apache2_0>",
   "tags": ["aph", "example", "envelope", "discord"],
   "framework": "n",
   "repository": null,

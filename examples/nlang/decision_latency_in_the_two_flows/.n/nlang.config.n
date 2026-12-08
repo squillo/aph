@@ -5,7 +5,7 @@
   "description": "Decision latency compared: tens of milliseconds when a delegation decides, seconds when a human has to read the preview.",
   "author": "APH Protocol Contributors",
   "authors": [],
-  "license": "Apache-2.0",
+  "license": "<$::License::Apache2_0>",
   "tags": ["aph", "example", "flow", "latency"],
   "framework": "n",
   "repository": null,

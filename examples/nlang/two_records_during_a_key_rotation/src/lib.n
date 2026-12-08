@@ -9,26 +9,26 @@
   "@com::squillo/aph@0.1.0" {
     use { * },
     from: "../../../snapp/aph@0.1.0.nbin",
-    integrity: "sha256-125e2d3a19920a1d4ef7b3d7b96984214957907c76e72d077db965986dd088ea"
+    integrity: "sha256-a7ffdb8f52dc5960e0331ae0c0ac313eb71ca6138c98b0e42d0b3fa31acfb958"
   }
 }
 
 mod * {
   #[test]
   fn the_active_key_has_an_end_date() -> () {
-    let k1: AphTxtKeyRecord = { version: "APHv1", alg: "ed25519", k: "2Vc3Hpcg1XOoxCBT0qZQYR8WlAlBpvW0nVwRyJI5Ouw", kid: "k1", not_after: "2027-05-21T00:00:00Z" }
+    let k1: APH_SPEC::APH_PROTOCOL::AphTxtKeyRecord = { version: "APHv1", alg: "ed25519", k: "2Vc3Hpcg1XOoxCBT0qZQYR8WlAlBpvW0nVwRyJI5Ouw", kid: "k1", not_after: "2027-05-21T00:00:00Z" }
     assert_eq!(k1.not_after, "2027-05-21T00:00:00Z")
   }
 
   #[test]
   fn the_successor_has_a_start_date() -> () {
-    let k2: AphTxtKeyRecord = { version: "APHv1", alg: "ed25519", k: "11qYAYKxCrfVS_7TyWQHOg7hcvPapiMlrwIaaPcHURo", kid: "k2", not_before: "2026-11-07T03:34:55Z", not_after: "2028-11-07T03:34:55Z" }
+    let k2: APH_SPEC::APH_PROTOCOL::AphTxtKeyRecord = { version: "APHv1", alg: "ed25519", k: "11qYAYKxCrfVS_7TyWQHOg7hcvPapiMlrwIaaPcHURo", kid: "k2", not_before: "2026-11-07T03:34:55Z", not_after: "2028-11-07T03:34:55Z" }
     assert_eq!(k2.not_before, "2026-11-07T03:34:55Z")
   }
 
   #[test]
   fn the_two_keys_differ() -> () {
-    let k2: AphTxtKeyRecord = { version: "APHv1", alg: "ed25519", k: "11qYAYKxCrfVS_7TyWQHOg7hcvPapiMlrwIaaPcHURo", kid: "k2", not_before: "2026-11-07T03:34:55Z", not_after: "2028-11-07T03:34:55Z" }
+    let k2: APH_SPEC::APH_PROTOCOL::AphTxtKeyRecord = { version: "APHv1", alg: "ed25519", k: "11qYAYKxCrfVS_7TyWQHOg7hcvPapiMlrwIaaPcHURo", kid: "k2", not_before: "2026-11-07T03:34:55Z", not_after: "2028-11-07T03:34:55Z" }
     assert_eq!(k2.k, "11qYAYKxCrfVS_7TyWQHOg7hcvPapiMlrwIaaPcHURo")
   }
 }

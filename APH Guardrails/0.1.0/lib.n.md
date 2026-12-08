@@ -53,5 +53,5 @@ this paragraph exists to keep visible.
 ## Module Declarations
 
 ```nlang
-mod APH_GUARDRAILS {};
+pub mod APH_GUARDRAILS {};
 ```

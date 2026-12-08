@@ -5,7 +5,7 @@
   "description": "A DNS TXT key record carrying kid, so a proof's verification method fragment can name which published key signed.",
   "author": "APH Protocol Contributors",
   "authors": [],
-  "license": "Apache-2.0",
+  "license": "<$::License::Apache2_0>",
   "tags": ["aph", "example", "discovery", "dns-txt", "kid"],
   "framework": "n",
   "repository": null,

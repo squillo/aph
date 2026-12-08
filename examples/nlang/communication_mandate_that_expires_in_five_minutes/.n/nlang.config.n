@@ -5,7 +5,7 @@
   "description": "A communication mandate with a five-minute window: authority for one message is meant to be spent immediately or lost.",
   "author": "APH Protocol Contributors",
   "authors": [],
-  "license": "Apache-2.0",
+  "license": "<$::License::Apache2_0>",
   "tags": ["aph", "example", "communication-mandate", "expiry"],
   "framework": "n",
   "repository": null,

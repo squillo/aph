@@ -5,7 +5,7 @@
   "description": "The AlwaysAllow decision: a standing delegation matched, no human was consulted, and the act chain says so.",
   "author": "APH Protocol Contributors",
   "authors": [],
-  "license": "Apache-2.0",
+  "license": "<$::License::Apache2_0>",
   "tags": ["aph", "example", "policy", "always-allow"],
   "framework": "n",
   "repository": null,

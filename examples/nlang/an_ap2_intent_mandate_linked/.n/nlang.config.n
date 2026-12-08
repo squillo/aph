@@ -5,7 +5,7 @@
   "description": "A LinkedMandate carrying an AP2 intent mandate by URI and signed payload, so a payment intent travels with the notarized send.",
   "author": "APH Protocol Contributors",
   "authors": [],
-  "license": "Apache-2.0",
+  "license": "<$::License::Apache2_0>",
   "tags": ["aph", "example", "linked-mandate", "ap2"],
   "framework": "n",
   "repository": null,

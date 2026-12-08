@@ -10,20 +10,20 @@
   "@com::squillo/aph@0.1.0" {
     use { * },
     from: "../../../snapp/aph@0.1.0.nbin",
-    integrity: "sha256-125e2d3a19920a1d4ef7b3d7b96984214957907c76e72d077db965986dd088ea"
+    integrity: "sha256-a7ffdb8f52dc5960e0331ae0c0ac313eb71ca6138c98b0e42d0b3fa31acfb958"
   }
 }
 
 mod * {
   #[test]
   fn the_proof_names_the_notary_s_key() -> () {
-    let p: EnvelopeProof = { type: "DataIntegrityProof", cryptosuite: "eddsa-jcs-2022", verification_method: "did:key:z6MkpTHR8VNsBxYAAWHut2Geadd9jSdoVTwBaPaeT1KhFmkV#z6MkpTHR8VNsBxYAAWHut2Geadd9jSdoVTwBaPaeT1KhFmkV", created: "2026-03-04T15:00:00Z", proof_purpose: "assertionMethod", proof_value: "z2Dsx9kQpJn7vRf4LwEt8cYbMa6gHu1oZi3SeXr5VbKmNj0LpOy2TgHs4FdAq6ZcXv8BnMk1Jl3Gh5FdSa7Qw" }
+    let p: APH_SPEC::APH_ENVELOPE::EnvelopeProof = { type: "DataIntegrityProof", cryptosuite: "eddsa-jcs-2022", verification_method: "did:key:z6MkpTHR8VNsBxYAAWHut2Geadd9jSdoVTwBaPaeT1KhFmkV#z6MkpTHR8VNsBxYAAWHut2Geadd9jSdoVTwBaPaeT1KhFmkV", created: "2026-03-04T15:00:00Z", proof_purpose: "assertionMethod", proof_value: "z2Dsx9kQpJn7vRf4LwEt8cYbMa6gHu1oZi3SeXr5VbKmNj0LpOy2TgHs4FdAq6ZcXv8BnMk1Jl3Gh5FdSa7Qw" }
     assert_eq!(p.verification_method, "did:key:z6MkpTHR8VNsBxYAAWHut2Geadd9jSdoVTwBaPaeT1KhFmkV#z6MkpTHR8VNsBxYAAWHut2Geadd9jSdoVTwBaPaeT1KhFmkV")
   }
 
   #[test]
   fn but_the_value_does_not_verify() -> () {
-    let p: EnvelopeProof = { type: "DataIntegrityProof", cryptosuite: "eddsa-jcs-2022", verification_method: "did:key:z6MkpTHR8VNsBxYAAWHut2Geadd9jSdoVTwBaPaeT1KhFmkV#z6MkpTHR8VNsBxYAAWHut2Geadd9jSdoVTwBaPaeT1KhFmkV", created: "2026-03-04T15:00:00Z", proof_purpose: "assertionMethod", proof_value: "z2Dsx9kQpJn7vRf4LwEt8cYbMa6gHu1oZi3SeXr5VbKmNj0LpOy2TgHs4FdAq6ZcXv8BnMk1Jl3Gh5FdSa7Qw" }
+    let p: APH_SPEC::APH_ENVELOPE::EnvelopeProof = { type: "DataIntegrityProof", cryptosuite: "eddsa-jcs-2022", verification_method: "did:key:z6MkpTHR8VNsBxYAAWHut2Geadd9jSdoVTwBaPaeT1KhFmkV#z6MkpTHR8VNsBxYAAWHut2Geadd9jSdoVTwBaPaeT1KhFmkV", created: "2026-03-04T15:00:00Z", proof_purpose: "assertionMethod", proof_value: "z2Dsx9kQpJn7vRf4LwEt8cYbMa6gHu1oZi3SeXr5VbKmNj0LpOy2TgHs4FdAq6ZcXv8BnMk1Jl3Gh5FdSa7Qw" }
     assert_eq!(p.proof_value, "z2Dsx9kQpJn7vRf4LwEt8cYbMa6gHu1oZi3SeXr5VbKmNj0LpOy2TgHs4FdAq6ZcXv8BnMk1Jl3Gh5FdSa7Qw")
   }
 
