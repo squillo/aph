@@ -19,6 +19,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - **Bundles re-emitted on nlang 18b7564e3 (wire 42), and the guardrails coordinate re-blessed.** `snapp/aph@0.1.0` and `snapp/aph_guardrails@0.1.0` are rebuilt for the engine that refuses wire-41 bundles, with source spans recorded relative to each package; the 102 N Lang examples re-pin to the new aph bundle. The guardrails citation's digest is now `sha256-6dGvaAYYCFAA1lnvFVGy5iafdHQ5LW8yARwdpTwxssM=` (SHA-256 over `snapp/aph_guardrails@0.1.0.json`, RFC 0010), and the 2026-11-08 digest is retired.
 
+- **Bundles re-emitted on nlang 8756058f7 (wire 50); the Spec's types are public and module-scoped; the guardrails coordinate re-blessed.** The engine now enforces declaration visibility, so the Spec declares each type `pub` directly in its file module and the module chains of both bundles are public. A consumer's `use { * }` imports only a dependency's root surface, so the N Lang examples name Spec types by module (`APH_SPEC::APH_MANDATES::DelegationMandate`) and compare optional props against `Some("...")`. Package configs write the license as the typed `<$::License::Apache2_0>`. The guardrails citation's digest is now `sha256-OrN4TtaoPPxsrGxV4Wa6KqxvIZU0Ko31dUnh0xN/its=` (SHA-256 over `snapp/aph_guardrails@0.1.0.json`, RFC 0010); the wire-42 digest is retired. Label content is unchanged: 16 families, 184 labels.
+
 ## [0.2.0] — 2026-08-29
 
 **THE 0.2 CUT.** `spec/aph-0.2.md` is FINAL for the v0.2 line, published
