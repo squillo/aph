@@ -9,7 +9,7 @@
   "@com::squillo/aph@0.1.0" {
     use { * },
     from: "../../../snapp/aph@0.1.0.nbin",
-    integrity: "sha256-a7ffdb8f52dc5960e0331ae0c0ac313eb71ca6138c98b0e42d0b3fa31acfb958"
+    integrity: "sha256-6c9a2eefeccd69b3e8102f43e791de25784d2a3a7a8be60d48b5616a8526fedd"
   }
 }
 
@@ -17,13 +17,13 @@ mod * {
   #[test]
   fn the_intent_is_named_by_uri() -> () {
     let l: APH_SPEC::APH_ENVELOPE::LinkedMandate = { ap2_intent_mandate_uri: "urn:ap2:intent:3f9c2a7e-1b4d-4e8f-9a0b-6c5d4e3f2a1b", ap2_signed_payload_b64: "eyJpbnRlbnQiOiJwYXkiLCJhbW91bnQiOiIxNDAuMDAiLCJjdXJyZW5jeSI6IlVTRCJ9" }
-    assert_eq!(l.ap2_intent_mandate_uri, "urn:ap2:intent:3f9c2a7e-1b4d-4e8f-9a0b-6c5d4e3f2a1b")
+    assert_eq!(l.ap2_intent_mandate_uri, Some("urn:ap2:intent:3f9c2a7e-1b4d-4e8f-9a0b-6c5d4e3f2a1b"))
   }
 
   #[test]
   fn the_signed_payload_travels_with_it() -> () {
     let l: APH_SPEC::APH_ENVELOPE::LinkedMandate = { ap2_intent_mandate_uri: "urn:ap2:intent:3f9c2a7e-1b4d-4e8f-9a0b-6c5d4e3f2a1b", ap2_signed_payload_b64: "eyJpbnRlbnQiOiJwYXkiLCJhbW91bnQiOiIxNDAuMDAiLCJjdXJyZW5jeSI6IlVTRCJ9" }
-    assert_eq!(l.ap2_signed_payload_b64, "eyJpbnRlbnQiOiJwYXkiLCJhbW91bnQiOiIxNDAuMDAiLCJjdXJyZW5jeSI6IlVTRCJ9")
+    assert_eq!(l.ap2_signed_payload_b64, Some("eyJpbnRlbnQiOiJwYXkiLCJhbW91bnQiOiIxNDAuMDAiLCJjdXJyZW5jeSI6IlVTRCJ9"))
   }
 
   #[test]

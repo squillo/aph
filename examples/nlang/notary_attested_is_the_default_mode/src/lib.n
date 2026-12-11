@@ -9,7 +9,7 @@
   "@com::squillo/aph@0.1.0" {
     use { * },
     from: "../../../snapp/aph@0.1.0.nbin",
-    integrity: "sha256-a7ffdb8f52dc5960e0331ae0c0ac313eb71ca6138c98b0e42d0b3fa31acfb958"
+    integrity: "sha256-6c9a2eefeccd69b3e8102f43e791de25784d2a3a7a8be60d48b5616a8526fedd"
   }
 }
 
@@ -23,7 +23,7 @@ mod * {
   #[test]
   fn or_stated_to_the_same_effect() -> () {
     let p: APH_SPEC::APH_ENVELOPE::PolicyDescriptor = { decision: "AlwaysAllow", matched_scope: "per-channel", delegation_mandate_id: "urn:uuid:5e7a9c1b-3d2f-4a6e-8b0c-9d1e2f3a4b5c", attestation_mode: "NotaryAttested", act_chain: ["standing_mandate", "policy_evaluation", "notarize"] }
-    assert_eq!(p.attestation_mode, "NotaryAttested")
+    assert_eq!(p.attestation_mode, Some("NotaryAttested"))
   }
 
   #[test]

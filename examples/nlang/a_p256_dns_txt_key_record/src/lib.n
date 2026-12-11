@@ -10,7 +10,7 @@
   "@com::squillo/aph@0.1.0" {
     use { * },
     from: "../../../snapp/aph@0.1.0.nbin",
-    integrity: "sha256-a7ffdb8f52dc5960e0331ae0c0ac313eb71ca6138c98b0e42d0b3fa31acfb958"
+    integrity: "sha256-6c9a2eefeccd69b3e8102f43e791de25784d2a3a7a8be60d48b5616a8526fedd"
   }
 }
 
@@ -30,6 +30,6 @@ mod * {
   #[test]
   fn proofs_under_it_use_the_ecdsa_suite() -> () {
     let p: APH_SPEC::APH_ENVELOPE::EnvelopeProof = { type: "DataIntegrityProof", cryptosuite: "ecdsa-jcs-2019", verification_method: "did:web:notary.example.com#p1", created: "2026-05-21T00:00:01Z", proof_purpose: "assertionMethod", proof_value: "zWmjchRPL6xjRmZLm7r64f6GTkXKaQxbg3GjESb6hHdqQ44VUNPGsSDtYBybnLwKjUyvGYNcDRFJapHcbEaVmBDJ" }
-    assert_eq!(p.cryptosuite, "ecdsa-jcs-2019")
+    assert_eq!(p.cryptosuite, Some("ecdsa-jcs-2019"))
   }
 }

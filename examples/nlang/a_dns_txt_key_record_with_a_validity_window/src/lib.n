@@ -9,7 +9,7 @@
   "@com::squillo/aph@0.1.0" {
     use { * },
     from: "../../../snapp/aph@0.1.0.nbin",
-    integrity: "sha256-a7ffdb8f52dc5960e0331ae0c0ac313eb71ca6138c98b0e42d0b3fa31acfb958"
+    integrity: "sha256-6c9a2eefeccd69b3e8102f43e791de25784d2a3a7a8be60d48b5616a8526fedd"
   }
 }
 
@@ -17,13 +17,13 @@ mod * {
   #[test]
   fn the_window_opens_in_may() -> () {
     let r: APH_SPEC::APH_PROTOCOL::AphTxtKeyRecord = { version: "APHv1", alg: "ed25519", k: "2Vc3Hpcg1XOoxCBT0qZQYR8WlAlBpvW0nVwRyJI5Ouw", kid: "k1", not_before: "2026-05-21T00:00:00Z", not_after: "2027-05-21T00:00:00Z" }
-    assert_eq!(r.not_before, "2026-05-21T00:00:00Z")
+    assert_eq!(r.not_before, Some("2026-05-21T00:00:00Z"))
   }
 
   #[test]
   fn and_closes_a_year_later() -> () {
     let r: APH_SPEC::APH_PROTOCOL::AphTxtKeyRecord = { version: "APHv1", alg: "ed25519", k: "2Vc3Hpcg1XOoxCBT0qZQYR8WlAlBpvW0nVwRyJI5Ouw", kid: "k1", not_before: "2026-05-21T00:00:00Z", not_after: "2027-05-21T00:00:00Z" }
-    assert_eq!(r.not_after, "2027-05-21T00:00:00Z")
+    assert_eq!(r.not_after, Some("2027-05-21T00:00:00Z"))
   }
 
   #[test]
