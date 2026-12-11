@@ -5,7 +5,7 @@
   "description": "A linked vault mutation of kind ShareFrom: sharing out of a named source vault under a grant scope.",
   "author": "APH Protocol Contributors",
   "authors": [],
-  "license": "Apache-2.0",
+  "license": "<$::License::Apache2_0>",
   "tags": ["aph", "example", "vault-mutation", "share-from"],
   "framework": "n",
   "repository": null,

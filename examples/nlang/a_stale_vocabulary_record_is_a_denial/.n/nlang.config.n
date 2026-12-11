@@ -5,7 +5,7 @@
   "description": "A VocabularyRef whose digest no longer matches the publisher's record: the labels cannot be interpreted and the envelope is refused.",
   "author": "APH Protocol Contributors",
   "authors": [],
-  "license": "Apache-2.0",
+  "license": "<$::License::Apache2_0>",
   "tags": ["aph", "example", "act-classification", "stale"],
   "framework": "n",
   "repository": null,

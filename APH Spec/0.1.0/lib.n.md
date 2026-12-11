@@ -23,5 +23,5 @@ index replaces glob-based discovery for the APH Snapp.
 ## Module Declarations
 
 ```nlang
-mod APH_SPEC {};
+pub mod APH_SPEC {};
 ```

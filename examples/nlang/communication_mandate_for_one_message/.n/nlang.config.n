@@ -5,7 +5,7 @@
   "description": "A communication mandate: the notary's per-message authorization that fixes channel, recipient, class, digest and size before an envelope exists.",
   "author": "APH Protocol Contributors",
   "authors": [],
-  "license": "Apache-2.0",
+  "license": "<$::License::Apache2_0>",
   "tags": ["aph", "example", "communication-mandate"],
   "framework": "n",
   "repository": null,

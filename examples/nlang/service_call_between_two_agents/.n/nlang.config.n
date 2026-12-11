@@ -5,7 +5,7 @@
   "description": "A service channel message whose recipient is another agent: the body is a structured payload, the recipient class is Agent.",
   "author": "APH Protocol Contributors",
   "authors": [],
-  "license": "Apache-2.0",
+  "license": "<$::License::Apache2_0>",
   "tags": ["aph", "example", "envelope", "service"],
   "framework": "n",
   "repository": null,

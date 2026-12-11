@@ -5,7 +5,7 @@
   "description": "A communication mandate on the service channel: the recipient is a URN for another agent and the body is a structured payload.",
   "author": "APH Protocol Contributors",
   "authors": [],
-  "license": "Apache-2.0",
+  "license": "<$::License::Apache2_0>",
   "tags": ["aph", "example", "communication-mandate", "service"],
   "framework": "n",
   "repository": null,

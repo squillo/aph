@@ -9,26 +9,26 @@
   "@com::squillo/aph@0.1.0" {
     use { * },
     from: "../../../snapp/aph@0.1.0.nbin",
-    integrity: "sha256-125e2d3a19920a1d4ef7b3d7b96984214957907c76e72d077db965986dd088ea"
+    integrity: "sha256-6c9a2eefeccd69b3e8102f43e791de25784d2a3a7a8be60d48b5616a8526fedd"
   }
 }
 
 mod * {
   #[test]
   fn two_vocabularies_are_pinned() -> () {
-    let ac: ActClassification = { vocabularies: [{ name: "@com::squillo/aph_guardrails", version: "0.1.0", digest: "sha256-mhSlBjnzsw25+HiXcIJkijKokYkdf0CnUTj4xT0oWJc=" }, { name: "@com::example/house-rules", version: "1.2.0", digest: "sha256-MC08fz8hH5YxKtu58gvsvSqC4GETPvBzcg7J6/NrfNw=" }], labels: ["reply", "client-matter", "billable"] }
+    let ac: APH_SPEC::APH_ENVELOPE::ActClassification = { vocabularies: [{ name: "@com::squillo/aph_guardrails", version: "0.1.0", digest: "sha256-mhSlBjnzsw25+HiXcIJkijKokYkdf0CnUTj4xT0oWJc=" }, { name: "@com::example/house-rules", version: "1.2.0", digest: "sha256-MC08fz8hH5YxKtu58gvsvSqC4GETPvBzcg7J6/NrfNw=" }], labels: ["reply", "client-matter", "billable"] }
     assert_eq!(ac.vocabularies.len(), 2)
   }
 
   #[test]
   fn the_second_is_the_firm_s_own() -> () {
-    let ac: ActClassification = { vocabularies: [{ name: "@com::squillo/aph_guardrails", version: "0.1.0", digest: "sha256-mhSlBjnzsw25+HiXcIJkijKokYkdf0CnUTj4xT0oWJc=" }, { name: "@com::example/house-rules", version: "1.2.0", digest: "sha256-MC08fz8hH5YxKtu58gvsvSqC4GETPvBzcg7J6/NrfNw=" }], labels: ["reply", "client-matter", "billable"] }
+    let ac: APH_SPEC::APH_ENVELOPE::ActClassification = { vocabularies: [{ name: "@com::squillo/aph_guardrails", version: "0.1.0", digest: "sha256-mhSlBjnzsw25+HiXcIJkijKokYkdf0CnUTj4xT0oWJc=" }, { name: "@com::example/house-rules", version: "1.2.0", digest: "sha256-MC08fz8hH5YxKtu58gvsvSqC4GETPvBzcg7J6/NrfNw=" }], labels: ["reply", "client-matter", "billable"] }
     assert_eq!(ac.vocabularies[1].version, "1.2.0")
   }
 
   #[test]
   fn each_carries_its_own_digest() -> () {
-    let house: VocabularyRef = { name: "@com::example/house-rules", version: "1.2.0", digest: "sha256-MC08fz8hH5YxKtu58gvsvSqC4GETPvBzcg7J6/NrfNw=" }
+    let house: APH_SPEC::APH_ENVELOPE::VocabularyRef = { name: "@com::example/house-rules", version: "1.2.0", digest: "sha256-MC08fz8hH5YxKtu58gvsvSqC4GETPvBzcg7J6/NrfNw=" }
     assert_eq!(house.digest, "sha256-MC08fz8hH5YxKtu58gvsvSqC4GETPvBzcg7J6/NrfNw=")
   }
 }

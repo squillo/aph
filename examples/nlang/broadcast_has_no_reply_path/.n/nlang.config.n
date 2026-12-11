@@ -5,7 +5,7 @@
   "description": "A Broadcast class communication: a one-way announcement whose audience is the channel, bound positionally.",
   "author": "APH Protocol Contributors",
   "authors": [],
-  "license": "Apache-2.0",
+  "license": "<$::License::Apache2_0>",
   "tags": ["aph", "example", "content-class", "broadcast"],
   "framework": "n",
   "repository": null,

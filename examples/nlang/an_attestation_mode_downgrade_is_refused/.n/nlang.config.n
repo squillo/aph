@@ -5,7 +5,7 @@
   "description": "The mandate required PrincipalSigned but the envelope arrived NotaryAttested: a downgrade, refused under its own code.",
   "author": "APH Protocol Contributors",
   "authors": [],
-  "license": "Apache-2.0",
+  "license": "<$::License::Apache2_0>",
   "tags": ["aph", "example", "attestation", "downgrade"],
   "framework": "n",
   "repository": null,

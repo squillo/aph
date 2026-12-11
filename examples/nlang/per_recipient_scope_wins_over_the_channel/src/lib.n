@@ -9,26 +9,26 @@
   "@com::squillo/aph@0.1.0" {
     use { * },
     from: "../../../snapp/aph@0.1.0.nbin",
-    integrity: "sha256-125e2d3a19920a1d4ef7b3d7b96984214957907c76e72d077db965986dd088ea"
+    integrity: "sha256-6c9a2eefeccd69b3e8102f43e791de25784d2a3a7a8be60d48b5616a8526fedd"
   }
 }
 
 mod * {
   #[test]
   fn the_recipient_rule_fired() -> () {
-    let p: PolicyDescriptor = { decision: "AskEveryTime", matched_scope: "per-recipient", act_chain: ["human_present_request", "policy_evaluation", "human_approval", "notarize"] }
+    let p: APH_SPEC::APH_ENVELOPE::PolicyDescriptor = { decision: "AskEveryTime", matched_scope: "per-recipient", act_chain: ["human_present_request", "policy_evaluation", "human_approval", "notarize"] }
     assert_eq!(p.matched_scope, "per-recipient")
   }
 
   #[test]
   fn it_asked_where_the_channel_rule_would_not_have() -> () {
-    let p: PolicyDescriptor = { decision: "AskEveryTime", matched_scope: "per-recipient", act_chain: ["human_present_request", "policy_evaluation", "human_approval", "notarize"] }
+    let p: APH_SPEC::APH_ENVELOPE::PolicyDescriptor = { decision: "AskEveryTime", matched_scope: "per-recipient", act_chain: ["human_present_request", "policy_evaluation", "human_approval", "notarize"] }
     assert_eq!(p.decision, "AskEveryTime")
   }
 
   #[test]
   fn the_recipient_is_outside_counsel() -> () {
-    let a: Audience = { id: "did:web:example.net:counsel:r-fitzgerald" }
+    let a: APH_SPEC::APH_ENVELOPE::Audience = { id: "did:web:example.net:counsel:r-fitzgerald" }
     assert_eq!(a.id, "did:web:example.net:counsel:r-fitzgerald")
   }
 }

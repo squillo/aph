@@ -5,7 +5,7 @@
   "description": "A BulkSend class communication whose delegation mandate caps the agent at a fixed number of sends per hour.",
   "author": "APH Protocol Contributors",
   "authors": [],
-  "license": "Apache-2.0",
+  "license": "<$::License::Apache2_0>",
   "tags": ["aph", "example", "content-class", "bulk-send", "rate-limit"],
   "framework": "n",
   "repository": null,

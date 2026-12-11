@@ -5,7 +5,7 @@
   "description": "A Microsoft Teams direct message under a per-recipient standing mandate, the DM class spelled as the wire spells it.",
   "author": "APH Protocol Contributors",
   "authors": [],
-  "license": "Apache-2.0",
+  "license": "<$::License::Apache2_0>",
   "tags": ["aph", "example", "envelope", "teams"],
   "framework": "n",
   "repository": null,

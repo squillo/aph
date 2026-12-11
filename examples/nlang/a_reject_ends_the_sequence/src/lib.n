@@ -10,7 +10,7 @@
   "@com::squillo/aph@0.1.0" {
     use { * },
     from: "../../../snapp/aph@0.1.0.nbin",
-    integrity: "sha256-125e2d3a19920a1d4ef7b3d7b96984214957907c76e72d077db965986dd088ea"
+    integrity: "sha256-6c9a2eefeccd69b3e8102f43e791de25784d2a3a7a8be60d48b5616a8526fedd"
   }
 }
 
@@ -29,7 +29,7 @@ mod * {
 
   #[test]
   fn the_digest_that_did_not_match() -> () {
-    let c: CommunicationDescriptor = { content_class: "Reply", body_sha256: "1db9d5afdc296c931fb726d84d54a43d9f35b332278aa9d6f7c777efcaabc232", body_size: 33, preview_lines: 1, preview: "Thanks, the estimate is attached." }
+    let c: APH_SPEC::APH_ENVELOPE::CommunicationDescriptor = { content_class: "Reply", body_sha256: "1db9d5afdc296c931fb726d84d54a43d9f35b332278aa9d6f7c777efcaabc232", body_size: 33, preview_lines: 1, preview: "Thanks, the estimate is attached." }
     assert_eq!(c.body_sha256, "1db9d5afdc296c931fb726d84d54a43d9f35b332278aa9d6f7c777efcaabc232")
   }
 }

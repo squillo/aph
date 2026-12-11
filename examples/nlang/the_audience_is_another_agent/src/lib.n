@@ -9,26 +9,26 @@
   "@com::squillo/aph@0.1.0" {
     use { * },
     from: "../../../snapp/aph@0.1.0.nbin",
-    integrity: "sha256-125e2d3a19920a1d4ef7b3d7b96984214957907c76e72d077db965986dd088ea"
+    integrity: "sha256-6c9a2eefeccd69b3e8102f43e791de25784d2a3a7a8be60d48b5616a8526fedd"
   }
 }
 
 mod * {
   #[test]
   fn the_audience_is_the_receiving_agent() -> () {
-    let a: Audience = { id: "did:key:z6MkiaMbhXHNA4eJVCCj8dbzKzTgYDKf6crKgHVHid1F1WCT" }
+    let a: APH_SPEC::APH_ENVELOPE::Audience = { id: "did:key:z6MkiaMbhXHNA4eJVCCj8dbzKzTgYDKf6crKgHVHid1F1WCT" }
     assert_eq!(a.id, "did:key:z6MkiaMbhXHNA4eJVCCj8dbzKzTgYDKf6crKgHVHid1F1WCT")
   }
 
   #[test]
   fn the_recipient_class_is_agent() -> () {
-    let ch: ChannelDescriptor = { kind: "service", recipient_addressing: ["urn:service:example:dispatch-intake"], recipient_class: "Agent" }
-    assert_eq!(ch.recipient_class, "Agent")
+    let ch: APH_SPEC::APH_ENVELOPE::ChannelDescriptor = { kind: "service", recipient_addressing: ["urn:service:example:dispatch-intake"], recipient_class: "Agent" }
+    assert_eq!(ch.recipient_class, Some("Agent"))
   }
 
   #[test]
   fn the_sending_agent_is_a_different_identity() -> () {
-    let s: AgentRef = { id: "did:web:example.com:agents:dispatch-planner", display_name: "Dispatch Planner", version: "5.2.3" }
+    let s: APH_SPEC::APH_ENVELOPE::AgentRef = { id: "did:web:example.com:agents:dispatch-planner", display_name: "Dispatch Planner", version: "5.2.3" }
     assert_eq!(s.id, "did:web:example.com:agents:dispatch-planner")
   }
 }

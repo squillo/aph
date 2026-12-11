@@ -5,7 +5,7 @@
   "description": "attestation_mode omitted means NotaryAttested; stating it explicitly changes nothing, and a single proof is the matching structure.",
   "author": "APH Protocol Contributors",
   "authors": [],
-  "license": "Apache-2.0",
+  "license": "<$::License::Apache2_0>",
   "tags": ["aph", "example", "attestation", "notary-attested"],
   "framework": "n",
   "repository": null,

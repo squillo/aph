@@ -9,26 +9,26 @@
   "@com::squillo/aph@0.1.0" {
     use { * },
     from: "../../../snapp/aph@0.1.0.nbin",
-    integrity: "sha256-125e2d3a19920a1d4ef7b3d7b96984214957907c76e72d077db965986dd088ea"
+    integrity: "sha256-6c9a2eefeccd69b3e8102f43e791de25784d2a3a7a8be60d48b5616a8526fedd"
   }
 }
 
 mod * {
   #[test]
   fn only_humans_may_be_addressed() -> () {
-    let d: DelegationMandate = { id: "urn:uuid:93c6e1f0-5a2b-4c7d-8e9f-0a1b2c3d4e5f", human_principal_did: "did:web:example.com:community:priya-raman", agent_did: "did:web:example.com:agents:server-helper", allowed_channels: ["discord"], allowed_recipient_classes: ["Human"], valid_from: "2026-02-01T00:00:00Z", valid_until: "2026-08-01T00:00:00Z", principal_signature: "z2VbNmKj8LpOy5TgHs3FdAq9ZcXv7BnMk4Jl6Gh2FdSa1QwErTy3UiOp5AsDfGh7JkLz9XcVbNm0QwErTy", notary_signature: "z4Jl6Gh2FdSa1QwErTy3UiOp5AsDfGh7JkLz9XcVbNm0QwErTy2VbNmKj8LpOy5TgHs3FdAq9ZcXv7BnMk" }
+    let d: APH_SPEC::APH_MANDATES::DelegationMandate = { id: "urn:uuid:93c6e1f0-5a2b-4c7d-8e9f-0a1b2c3d4e5f", human_principal_did: "did:web:example.com:community:priya-raman", agent_did: "did:web:example.com:agents:server-helper", allowed_channels: ["discord"], allowed_recipient_classes: ["Human"], valid_from: "2026-02-01T00:00:00Z", valid_until: "2026-08-01T00:00:00Z", principal_signature: "z2VbNmKj8LpOy5TgHs3FdAq9ZcXv7BnMk4Jl6Gh2FdSa1QwErTy3UiOp5AsDfGh7JkLz9XcVbNm0QwErTy", notary_signature: "z4Jl6Gh2FdSa1QwErTy3UiOp5AsDfGh7JkLz9XcVbNm0QwErTy2VbNmKj8LpOy5TgHs3FdAq9ZcXv7BnMk" }
     assert_eq!(d.allowed_recipient_classes[0], "Human")
   }
 
   #[test]
   fn the_set_has_one_class() -> () {
-    let d: DelegationMandate = { id: "urn:uuid:93c6e1f0-5a2b-4c7d-8e9f-0a1b2c3d4e5f", human_principal_did: "did:web:example.com:community:priya-raman", agent_did: "did:web:example.com:agents:server-helper", allowed_channels: ["discord"], allowed_recipient_classes: ["Human"], valid_from: "2026-02-01T00:00:00Z", valid_until: "2026-08-01T00:00:00Z", principal_signature: "z2VbNmKj8LpOy5TgHs3FdAq9ZcXv7BnMk4Jl6Gh2FdSa1QwErTy3UiOp5AsDfGh7JkLz9XcVbNm0QwErTy", notary_signature: "z4Jl6Gh2FdSa1QwErTy3UiOp5AsDfGh7JkLz9XcVbNm0QwErTy2VbNmKj8LpOy5TgHs3FdAq9ZcXv7BnMk" }
+    let d: APH_SPEC::APH_MANDATES::DelegationMandate = { id: "urn:uuid:93c6e1f0-5a2b-4c7d-8e9f-0a1b2c3d4e5f", human_principal_did: "did:web:example.com:community:priya-raman", agent_did: "did:web:example.com:agents:server-helper", allowed_channels: ["discord"], allowed_recipient_classes: ["Human"], valid_from: "2026-02-01T00:00:00Z", valid_until: "2026-08-01T00:00:00Z", principal_signature: "z2VbNmKj8LpOy5TgHs3FdAq9ZcXv7BnMk4Jl6Gh2FdSa1QwErTy3UiOp5AsDfGh7JkLz9XcVbNm0QwErTy", notary_signature: "z4Jl6Gh2FdSa1QwErTy3UiOp5AsDfGh7JkLz9XcVbNm0QwErTy2VbNmKj8LpOy5TgHs3FdAq9ZcXv7BnMk" }
     assert_eq!(d.allowed_recipient_classes.len(), 1)
   }
 
   #[test]
   fn a_descriptor_addressed_to_a_person_fits() -> () {
-    let ch: ChannelDescriptor = { kind: "discord", recipient_addressing: ["1098765432109876543"], recipient_class: "Human" }
-    assert_eq!(ch.recipient_class, "Human")
+    let ch: APH_SPEC::APH_ENVELOPE::ChannelDescriptor = { kind: "discord", recipient_addressing: ["1098765432109876543"], recipient_class: "Human" }
+    assert_eq!(ch.recipient_class, Some("Human"))
   }
 }

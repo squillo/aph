@@ -5,7 +5,7 @@
   "description": "The operation sequence when the recipient refuses: Transport is followed by Reject, not Verify, and the envelope is not acted on.",
   "author": "APH Protocol Contributors",
   "authors": [],
-  "license": "Apache-2.0",
+  "license": "<$::License::Apache2_0>",
   "tags": ["aph", "example", "operations", "reject"],
   "framework": "n",
   "repository": null,

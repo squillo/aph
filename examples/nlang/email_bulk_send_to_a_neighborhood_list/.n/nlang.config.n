@@ -5,7 +5,7 @@
   "description": "A bulk email to several list addresses: multi-line body with a one-line preview, approved by the principal each time.",
   "author": "APH Protocol Contributors",
   "authors": [],
-  "license": "Apache-2.0",
+  "license": "<$::License::Apache2_0>",
   "tags": ["aph", "example", "envelope", "email", "bulk-send"],
   "framework": "n",
   "repository": null,

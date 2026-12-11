@@ -5,7 +5,7 @@
   "description": "An ActClassification pinning the shared guardrails vocabulary and an organization's own house-rules vocabulary side by side.",
   "author": "APH Protocol Contributors",
   "authors": [],
-  "license": "Apache-2.0",
+  "license": "<$::License::Apache2_0>",
   "tags": ["aph", "example", "act-classification", "vocabulary"],
   "framework": "n",
   "repository": null,

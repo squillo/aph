@@ -5,7 +5,7 @@
   "description": "The notary's status list was offered and could not be fetched: NotaryServiceUnreachable, a failure that never falls through to the next surface.",
   "author": "APH Protocol Contributors",
   "authors": [],
-  "license": "Apache-2.0",
+  "license": "<$::License::Apache2_0>",
   "tags": ["aph", "example", "error", "unreachable"],
   "framework": "n",
   "repository": null,

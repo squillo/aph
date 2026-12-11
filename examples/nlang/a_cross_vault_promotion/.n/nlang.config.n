@@ -5,7 +5,7 @@
   "description": "A linked vault mutation of kind CrossVaultPromote: one artifact promoted across vault boundaries, named by artifact id.",
   "author": "APH Protocol Contributors",
   "authors": [],
-  "license": "Apache-2.0",
+  "license": "<$::License::Apache2_0>",
   "tags": ["aph", "example", "vault-mutation", "promote"],
   "framework": "n",
   "repository": null,

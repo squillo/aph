@@ -5,7 +5,7 @@
   "description": "A linked vault mutation of kind BridgeStageTransition: moving a bridged artifact from one stage to the next.",
   "author": "APH Protocol Contributors",
   "authors": [],
-  "license": "Apache-2.0",
+  "license": "<$::License::Apache2_0>",
   "tags": ["aph", "example", "vault-mutation", "bridge"],
   "framework": "n",
   "repository": null,

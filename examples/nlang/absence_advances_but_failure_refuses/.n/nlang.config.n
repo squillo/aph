@@ -5,7 +5,7 @@
   "description": "Two resolutions compared: a missing DNS record advances to did:web, while a DNS record with an expired window refuses on the spot.",
   "author": "APH Protocol Contributors",
   "authors": [],
-  "license": "Apache-2.0",
+  "license": "<$::License::Apache2_0>",
   "tags": ["aph", "example", "discovery", "absence", "failure"],
   "framework": "n",
   "repository": null,

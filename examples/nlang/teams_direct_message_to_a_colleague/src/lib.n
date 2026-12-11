@@ -9,14 +9,14 @@
   "@com::squillo/aph@0.1.0" {
     use { * },
     from: "../../../snapp/aph@0.1.0.nbin",
-    integrity: "sha256-125e2d3a19920a1d4ef7b3d7b96984214957907c76e72d077db965986dd088ea"
+    integrity: "sha256-6c9a2eefeccd69b3e8102f43e791de25784d2a3a7a8be60d48b5616a8526fedd"
   }
 }
 
 mod * {
   #[test]
   fn a_direct_message_names_one_thread() -> () {
-    let e: NotarizationEnvelope = {
+    let e: APH_SPEC::APH_ENVELOPE::NotarizationEnvelope = {
       aph_version: "0.1",
       context: ["https://www.w3.org/ns/credentials/v2"],
       type: ["VerifiableCredential", "AgentSendAuthorizationCredential"],
@@ -41,13 +41,13 @@ mod * {
 
   #[test]
   fn the_content_class_is_spelled_dm_on_the_wire() -> () {
-    let c: CommunicationDescriptor = { content_class: "DM", body_sha256: "7d62187d5a59cb7284b3e8517c6ed4eee5f1127d52042ea3148650df98a46a18", body_size: 103, preview_lines: 1, preview: "Dana, the structural review for the Birch Street site moved to Thursday at 10. The agenda is unchanged." }
+    let c: APH_SPEC::APH_ENVELOPE::CommunicationDescriptor = { content_class: "DM", body_sha256: "7d62187d5a59cb7284b3e8517c6ed4eee5f1127d52042ea3148650df98a46a18", body_size: 103, preview_lines: 1, preview: "Dana, the structural review for the Birch Street site moved to Thursday at 10. The agenda is unchanged." }
     assert_eq!(c.content_class, "DM")
   }
 
   #[test]
   fn the_scope_that_matched_was_the_recipient() -> () {
-    let p: PolicyDescriptor = { decision: "AlwaysAllow", matched_scope: "per-recipient", delegation_mandate_id: "urn:uuid:2d4f6a8c-0e1b-4d3c-9a7b-5c6d7e8f9a0b", act_chain: ["standing_mandate", "policy_evaluation", "notarize"] }
+    let p: APH_SPEC::APH_ENVELOPE::PolicyDescriptor = { decision: "AlwaysAllow", matched_scope: "per-recipient", delegation_mandate_id: "urn:uuid:2d4f6a8c-0e1b-4d3c-9a7b-5c6d7e8f9a0b", act_chain: ["standing_mandate", "policy_evaluation", "notarize"] }
     assert_eq!(p.matched_scope, "per-recipient")
   }
 }

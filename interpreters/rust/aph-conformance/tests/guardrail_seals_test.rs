@@ -33,7 +33,9 @@ fn guardrails_root() -> std::path::PathBuf {
 }
 
 /// The families `mod.n.md` declares, in declaration order — the load order,
-/// and the one census of what exists.
+/// and the one census of what exists. A family is declared `pub mod NAME {};`
+/// (the engine stopped exporting private modules) or, in older trees,
+/// `mod NAME {};`; both spellings count.
 fn declared_families() -> std::vec::Vec<String> {
   let path = guardrails_root().join("APH_GUARDRAILS/mod.n.md");
   let text = std::fs::read_to_string(&path)
@@ -41,6 +43,7 @@ fn declared_families() -> std::vec::Vec<String> {
   let mut families = std::vec::Vec::new();
   for line in text.lines() {
     let trimmed = line.trim();
+    let trimmed = trimmed.strip_prefix("pub ").unwrap_or(trimmed);
     if let std::option::Option::Some(rest) = trimmed.strip_prefix("mod ") {
       if let std::option::Option::Some(name) = rest.strip_suffix(" {};") {
         families.push(name.to_string());

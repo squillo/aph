@@ -9,26 +9,26 @@
   "@com::squillo/aph@0.1.0" {
     use { * },
     from: "../../../snapp/aph@0.1.0.nbin",
-    integrity: "sha256-125e2d3a19920a1d4ef7b3d7b96984214957907c76e72d077db965986dd088ea"
+    integrity: "sha256-6c9a2eefeccd69b3e8102f43e791de25784d2a3a7a8be60d48b5616a8526fedd"
   }
 }
 
 mod * {
   #[test]
   fn a_mention_is_posted_to_a_channel() -> () {
-    let ch: ChannelDescriptor = { kind: "slack", recipient_addressing: ["C07REALTYTEAM"], recipient_class: "Human" }
+    let ch: APH_SPEC::APH_ENVELOPE::ChannelDescriptor = { kind: "slack", recipient_addressing: ["C07REALTYTEAM"], recipient_class: "Human" }
     assert_eq!(ch.recipient_addressing[0], "C07REALTYTEAM")
   }
 
   #[test]
   fn but_its_audience_is_the_person_named() -> () {
-    let a: Audience = { id: "did:web:example.com:realty:rosa-villanueva" }
+    let a: APH_SPEC::APH_ENVELOPE::Audience = { id: "did:web:example.com:realty:rosa-villanueva" }
     assert_eq!(a.id, "did:web:example.com:realty:rosa-villanueva")
   }
 
   #[test]
   fn the_class_is_mention() -> () {
-    let c: CommunicationDescriptor = { content_class: "Mention", body_sha256: "6f134113423916a064e679c6ec3556278bf543ab75452179c387448ef07aedf2", body_size: 71, preview_lines: 1, preview: "@Rosa can you take the 3 PM walkthrough? The buyer moved up by an hour." }
+    let c: APH_SPEC::APH_ENVELOPE::CommunicationDescriptor = { content_class: "Mention", body_sha256: "6f134113423916a064e679c6ec3556278bf543ab75452179c387448ef07aedf2", body_size: 71, preview_lines: 1, preview: "@Rosa can you take the 3 PM walkthrough? The buyer moved up by an hour." }
     assert_eq!(c.content_class, "Mention")
   }
 }

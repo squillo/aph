@@ -5,7 +5,7 @@
   "description": "A delegation mandate listing three channels; an envelope on a fourth channel fails with ChannelNotAllowed.",
   "author": "APH Protocol Contributors",
   "authors": [],
-  "license": "Apache-2.0",
+  "license": "<$::License::Apache2_0>",
   "tags": ["aph", "example", "delegation-mandate", "channels"],
   "framework": "n",
   "repository": null,

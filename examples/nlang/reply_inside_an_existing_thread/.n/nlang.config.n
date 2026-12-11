@@ -5,7 +5,7 @@
   "description": "A Reply class communication paired with the communication mandate that authorized exactly this reply in exactly this thread.",
   "author": "APH Protocol Contributors",
   "authors": [],
-  "license": "Apache-2.0",
+  "license": "<$::License::Apache2_0>",
   "tags": ["aph", "example", "content-class", "reply"],
   "framework": "n",
   "repository": null,

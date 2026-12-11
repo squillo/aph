@@ -5,7 +5,7 @@
   "description": "The same identity in the NotaryService and AgentSender roles: RoleViolation, because a party cannot witness its own act.",
   "author": "APH Protocol Contributors",
   "authors": [],
-  "license": "Apache-2.0",
+  "license": "<$::License::Apache2_0>",
   "tags": ["aph", "example", "error", "roles"],
   "framework": "n",
   "repository": null,

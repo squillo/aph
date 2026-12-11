@@ -5,7 +5,7 @@
   "description": "A message with no text at all: the body digest is SHA-256 of zero bytes and the size is zero, which still binds.",
   "author": "APH Protocol Contributors",
   "authors": [],
-  "license": "Apache-2.0",
+  "license": "<$::License::Apache2_0>",
   "tags": ["aph", "example", "communication", "empty-body"],
   "framework": "n",
   "repository": null,

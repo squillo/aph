@@ -10,14 +10,14 @@
   "@com::squillo/aph@0.1.0" {
     use { * },
     from: "../../../snapp/aph@0.1.0.nbin",
-    integrity: "sha256-125e2d3a19920a1d4ef7b3d7b96984214957907c76e72d077db965986dd088ea"
+    integrity: "sha256-6c9a2eefeccd69b3e8102f43e791de25784d2a3a7a8be60d48b5616a8526fedd"
   }
 }
 
 mod * {
   #[test]
   fn a_bulk_send_addresses_several_recipients_at_once() -> () {
-    let e: NotarizationEnvelope = {
+    let e: APH_SPEC::APH_ENVELOPE::NotarizationEnvelope = {
       aph_version: "0.1",
       context: ["https://www.w3.org/ns/credentials/v2"],
       type: ["VerifiableCredential", "AgentSendAuthorizationCredential"],
@@ -42,13 +42,13 @@ mod * {
 
   #[test]
   fn the_preview_is_one_line_of_a_longer_body() -> () {
-    let c: CommunicationDescriptor = { content_class: "BulkSend", body_sha256: "8a86fbb36c1b7bf17d0b0593b9565be0f8f48d064e841345c5f4e712db228443", body_size: 170, preview_lines: 1, preview: "Greenfield Neighborhood Association, October notes" }
+    let c: APH_SPEC::APH_ENVELOPE::CommunicationDescriptor = { content_class: "BulkSend", body_sha256: "8a86fbb36c1b7bf17d0b0593b9565be0f8f48d064e841345c5f4e712db228443", body_size: 170, preview_lines: 1, preview: "Greenfield Neighborhood Association, October notes" }
     assert_eq!(c.preview_lines, 1)
   }
 
   #[test]
   fn the_size_covers_the_whole_body_not_the_preview() -> () {
-    let c: CommunicationDescriptor = { content_class: "BulkSend", body_sha256: "8a86fbb36c1b7bf17d0b0593b9565be0f8f48d064e841345c5f4e712db228443", body_size: 170, preview_lines: 1, preview: "Greenfield Neighborhood Association, October notes" }
+    let c: APH_SPEC::APH_ENVELOPE::CommunicationDescriptor = { content_class: "BulkSend", body_sha256: "8a86fbb36c1b7bf17d0b0593b9565be0f8f48d064e841345c5f4e712db228443", body_size: 170, preview_lines: 1, preview: "Greenfield Neighborhood Association, October notes" }
     assert_eq!(c.body_size, 170)
   }
 }

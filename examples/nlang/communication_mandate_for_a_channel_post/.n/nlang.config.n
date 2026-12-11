@@ -5,7 +5,7 @@
   "description": "A communication mandate for a Channel class post to a Google Chat space, approved by the owner in the moment.",
   "author": "APH Protocol Contributors",
   "authors": [],
-  "license": "Apache-2.0",
+  "license": "<$::License::Apache2_0>",
   "tags": ["aph", "example", "communication-mandate", "channel"],
   "framework": "n",
   "repository": null,

@@ -10,21 +10,21 @@
   "@com::squillo/aph@0.1.0" {
     use { * },
     from: "../../../snapp/aph@0.1.0.nbin",
-    integrity: "sha256-125e2d3a19920a1d4ef7b3d7b96984214957907c76e72d077db965986dd088ea"
+    integrity: "sha256-6c9a2eefeccd69b3e8102f43e791de25784d2a3a7a8be60d48b5616a8526fedd"
   }
 }
 
 mod * {
   #[test]
   fn the_mandate_demanded_the_principal_s_signature() -> () {
-    let required: PolicyDescriptor = { decision: "AskEveryTime", matched_scope: "per-channel", attestation_mode: "PrincipalSigned", act_chain: ["human_present_request", "policy_evaluation", "human_signature", "notarize"] }
-    assert_eq!(required.attestation_mode, "PrincipalSigned")
+    let required: APH_SPEC::APH_ENVELOPE::PolicyDescriptor = { decision: "AskEveryTime", matched_scope: "per-channel", attestation_mode: "PrincipalSigned", act_chain: ["human_present_request", "policy_evaluation", "human_signature", "notarize"] }
+    assert_eq!(required.attestation_mode, Some("PrincipalSigned"))
   }
 
   #[test]
   fn the_envelope_offered_less() -> () {
-    let offered: PolicyDescriptor = { decision: "AskEveryTime", matched_scope: "per-channel", attestation_mode: "NotaryAttested", act_chain: ["human_present_request", "policy_evaluation", "human_approval", "notarize"] }
-    assert_eq!(offered.attestation_mode, "NotaryAttested")
+    let offered: APH_SPEC::APH_ENVELOPE::PolicyDescriptor = { decision: "AskEveryTime", matched_scope: "per-channel", attestation_mode: "NotaryAttested", act_chain: ["human_present_request", "policy_evaluation", "human_approval", "notarize"] }
+    assert_eq!(offered.attestation_mode, Some("NotaryAttested"))
   }
 
   #[test]

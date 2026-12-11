@@ -10,14 +10,14 @@
   "@com::squillo/aph@0.1.0" {
     use { * },
     from: "../../../snapp/aph@0.1.0.nbin",
-    integrity: "sha256-125e2d3a19920a1d4ef7b3d7b96984214957907c76e72d077db965986dd088ea"
+    integrity: "sha256-6c9a2eefeccd69b3e8102f43e791de25784d2a3a7a8be60d48b5616a8526fedd"
   }
 }
 
 mod * {
   #[test]
   fn a_new_conversation_is_an_email_to_one_mailbox() -> () {
-    let e: NotarizationEnvelope = {
+    let e: APH_SPEC::APH_ENVELOPE::NotarizationEnvelope = {
       aph_version: "0.1",
       context: ["https://www.w3.org/ns/credentials/v2"],
       type: ["VerifiableCredential", "AgentSendAuthorizationCredential"],
@@ -42,13 +42,13 @@ mod * {
 
   #[test]
   fn the_human_answered_before_the_notary_signed() -> () {
-    let p: PolicyDescriptor = { decision: "AskEveryTime", matched_scope: "per-recipient", act_chain: ["human_present_request", "policy_evaluation", "human_approval", "notarize"] }
+    let p: APH_SPEC::APH_ENVELOPE::PolicyDescriptor = { decision: "AskEveryTime", matched_scope: "per-recipient", act_chain: ["human_present_request", "policy_evaluation", "human_approval", "notarize"] }
     assert_eq!(p.act_chain[2], "human_approval")
   }
 
   #[test]
   fn decision_latency_counts_the_wait_for_the_human() -> () {
-    let n: NotarizationMetadata = { notary_service: { id: "did:web:notary.example.com", name: "Example Notary Service", version: "0.2.0" }, decision_timestamp: "2026-04-09T13:22:10Z", decision_latency_ms: 2890 }
+    let n: APH_SPEC::APH_ENVELOPE::NotarizationMetadata = { notary_service: { id: "did:web:notary.example.com", name: "Example Notary Service", version: "0.2.0" }, decision_timestamp: "2026-04-09T13:22:10Z", decision_latency_ms: 2890 }
     assert_eq!(n.decision_latency_ms, 2890)
   }
 }

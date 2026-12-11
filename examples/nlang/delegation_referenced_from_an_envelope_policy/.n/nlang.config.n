@@ -5,7 +5,7 @@
   "description": "The link from an envelope to its delegation: policy.delegation_mandate_id names the standing grant the send ran under.",
   "author": "APH Protocol Contributors",
   "authors": [],
-  "license": "Apache-2.0",
+  "license": "<$::License::Apache2_0>",
   "tags": ["aph", "example", "delegation-mandate", "policy"],
   "framework": "n",
   "repository": null,

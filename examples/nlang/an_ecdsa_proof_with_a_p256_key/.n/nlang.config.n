@@ -5,7 +5,7 @@
   "description": "A DataIntegrityProof under ecdsa-jcs-2019: a P-256 did:key from a published test vector, the protocol's second allowed suite.",
   "author": "APH Protocol Contributors",
   "authors": [],
-  "license": "Apache-2.0",
+  "license": "<$::License::Apache2_0>",
   "tags": ["aph", "example", "proof", "ecdsa", "p256"],
   "framework": "n",
   "repository": null,

@@ -5,7 +5,7 @@
   "description": "A Slack reply notarized under a standing mandate and bound to one message body by SHA-256 and size.",
   "author": "APH Protocol Contributors",
   "authors": [],
-  "license": "Apache-2.0",
+  "license": "<$::License::Apache2_0>",
   "tags": ["aph", "example", "envelope", "slack"],
   "framework": "n",
   "repository": null,

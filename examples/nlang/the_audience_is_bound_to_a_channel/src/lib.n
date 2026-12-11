@@ -10,26 +10,26 @@
   "@com::squillo/aph@0.1.0" {
     use { * },
     from: "../../../snapp/aph@0.1.0.nbin",
-    integrity: "sha256-125e2d3a19920a1d4ef7b3d7b96984214957907c76e72d077db965986dd088ea"
+    integrity: "sha256-6c9a2eefeccd69b3e8102f43e791de25784d2a3a7a8be60d48b5616a8526fedd"
   }
 }
 
 mod * {
   #[test]
   fn the_binding_has_two_positions() -> () {
-    let a: Audience = { id: "slack:channel:C04HLCU7MEMBERS", channel_binding: ["slack", "C04HLCU7MEMBERS"] }
+    let a: APH_SPEC::APH_ENVELOPE::Audience = { id: "slack:channel:C04HLCU7MEMBERS", channel_binding: ["slack", "C04HLCU7MEMBERS"] }
     assert_eq!(a.channel_binding.len(), 2)
   }
 
   #[test]
   fn the_platform_comes_first() -> () {
-    let a: Audience = { id: "slack:channel:C04HLCU7MEMBERS", channel_binding: ["slack", "C04HLCU7MEMBERS"] }
+    let a: APH_SPEC::APH_ENVELOPE::Audience = { id: "slack:channel:C04HLCU7MEMBERS", channel_binding: ["slack", "C04HLCU7MEMBERS"] }
     assert_eq!(a.channel_binding[0], "slack")
   }
 
   #[test]
   fn the_channel_address_second() -> () {
-    let a: Audience = { id: "slack:channel:C04HLCU7MEMBERS", channel_binding: ["slack", "C04HLCU7MEMBERS"] }
+    let a: APH_SPEC::APH_ENVELOPE::Audience = { id: "slack:channel:C04HLCU7MEMBERS", channel_binding: ["slack", "C04HLCU7MEMBERS"] }
     assert_eq!(a.channel_binding[1], "C04HLCU7MEMBERS")
   }
 }

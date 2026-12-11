@@ -5,7 +5,7 @@
   "description": "A linked vault mutation of kind Redelegate: passing a grant onward to a named downstream grantee.",
   "author": "APH Protocol Contributors",
   "authors": [],
-  "license": "Apache-2.0",
+  "license": "<$::License::Apache2_0>",
   "tags": ["aph", "example", "vault-mutation", "redelegate"],
   "framework": "n",
   "repository": null,

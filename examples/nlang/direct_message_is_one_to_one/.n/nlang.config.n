@@ -5,7 +5,7 @@
   "description": "A DM class communication: one recipient, one thread, the class spelled DM as the wire vocabulary spells it.",
   "author": "APH Protocol Contributors",
   "authors": [],
-  "license": "Apache-2.0",
+  "license": "<$::License::Apache2_0>",
   "tags": ["aph", "example", "content-class", "dm"],
   "framework": "n",
   "repository": null,

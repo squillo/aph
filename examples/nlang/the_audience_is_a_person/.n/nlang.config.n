@@ -5,7 +5,7 @@
   "description": "An Audience whose id is one person's identity, the simplest case: the credential is for them.",
   "author": "APH Protocol Contributors",
   "authors": [],
-  "license": "Apache-2.0",
+  "license": "<$::License::Apache2_0>",
   "tags": ["aph", "example", "audience"],
   "framework": "n",
   "repository": null,

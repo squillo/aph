@@ -32,8 +32,8 @@ and vouch for it, which destroys third-party verifiability — the property
 the protocol exists to provide.
 
 ```nlang
-mod blocks Roles {
-  enum AphPartyRole {
+pub blocks Roles {
+  pub enum AphPartyRole {
     HumanPrincipal,
     AgentSender,
     NotaryService,
@@ -49,7 +49,7 @@ assigned to at least one role, and the assignment is what the permission
 matrix checks before an action proceeds.
 
 ```nlang
-  enum AphOperation {
+  pub enum AphOperation {
     IssueDelegationMandate,
     IssueCommunicationMandate,
     Notarize,
@@ -75,8 +75,8 @@ published example and every signed fixture emits it, and changing it now
 would invalidate credentials already in the field.
 
 ```nlang
-mod blocks Vocabulary {
-  enum ChannelKind {
+pub blocks Vocabulary {
+  pub enum ChannelKind {
     Slack,
     Email,
     Discord,
@@ -95,7 +95,7 @@ How the communication relates to its conversation (§7.1.6). A recipient can
 apply different policy to an unsolicited `New` message than to a `Reply`.
 
 ```nlang
-  enum ContentClass {
+  pub enum ContentClass {
     Reply,
     New,
     Mention,
@@ -117,7 +117,7 @@ strictly weaker. An ABSENT `attestationMode` on the wire means
 it explicitly rather than assume.
 
 ```nlang
-  enum AttestationMode {
+  pub enum AttestationMode {
     PrincipalSigned,
     NotaryAttested,
   }
@@ -130,7 +130,7 @@ never yields an envelope — a refusal is auditable precisely because it is
 written down rather than inferred from an absence.
 
 ```nlang
-  enum PolicyDecision {
+  pub enum PolicyDecision {
     AlwaysAllow,
     AskEveryTime,
     NeverAllow,
@@ -146,7 +146,7 @@ two deliberately, grown by amendment like every closed set here. Wire
 spellings are lowercase (`human`, `agent`), as §7.1.5 defines them.
 
 ```nlang
-  enum RecipientClass {
+  pub enum RecipientClass {
     Human,
     Agent,
   }
@@ -159,7 +159,7 @@ is the default and the one every published example declares; the ES256 suite
 exists for interoperability with ecosystems standardized on P-256.
 
 ```nlang
-  enum Cryptosuite {
+  pub enum Cryptosuite {
     EddsaJcs2022,
     EcdsaJcs2019,
   }
@@ -180,8 +180,8 @@ makes it structurally impossible to mint authority without having asked the
 human. `Delivered` and `Denied` are terminal.
 
 ```nlang
-mod blocks HumanPresentFlow {
-  enum HumanPresentNotarizationState {
+pub blocks HumanPresentFlow {
+  pub enum HumanPresentNotarizationState {
     Drafted,
     PendingDecision,
     Approved,
@@ -200,8 +200,8 @@ by issuing a Delegation Mandate. The notary can still refuse, so `Drafted`
 reaches `Denied` without any human interaction.
 
 ```nlang
-mod blocks HumanNotPresentFlow {
-  enum HumanNotPresentNotarizationState {
+pub blocks HumanNotPresentFlow {
+  pub enum HumanNotPresentNotarizationState {
     Drafted,
     MandateIssued,
     EnvelopeIssued,
@@ -219,8 +219,8 @@ implementations branch on these strings, so a duplicate or a renumbering
 would make two distinct failures indistinguishable to a remote verifier.
 
 ```nlang
-mod blocks Errors {
-  enum AphErrorCode {
+pub blocks Errors {
+  pub enum AphErrorCode {
     // APH_E001 — envelope proof did not verify.
     InvalidEnvelopeSignature,
     // APH_E002 — a flow was driven along an edge it does not define.
@@ -259,8 +259,8 @@ network at all: the public key IS the identifier, so the check is entirely
 offline.
 
 ```nlang
-mod blocks Discovery {
-  enum KeyDiscoveryMechanism {
+pub blocks Discovery {
+  pub enum KeyDiscoveryMechanism {
     // Self-describing, offline (§8.4.3).
     DidKey,
     // DKIM-style TXT record at `_aph._notary.<domain>` (§8.4.5).
@@ -276,7 +276,7 @@ The algorithm travels WITH the key rather than being inferred from its
 length, so a verifier never guesses which primitive to apply.
 
 ```nlang
-  enum KeyAlgorithm {
+  pub enum KeyAlgorithm {
     Ed25519,
     P256,
   }
@@ -295,7 +295,7 @@ bound the key: `kid` is matched against the fragment of the proof's
 and a new key are published side by side.
 
 ```nlang
-mod blocks AphTxtKeyRecord {
+pub blocks AphTxtKeyRecord {
   props {
     // Tag `v`. Literal "APHv1".
     version: str,

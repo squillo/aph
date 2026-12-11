@@ -5,7 +5,7 @@
   "description": "A communication mandate addressing four recipients at once for a BulkSend, every address fixed before the envelope.",
   "author": "APH Protocol Contributors",
   "authors": [],
-  "license": "Apache-2.0",
+  "license": "<$::License::Apache2_0>",
   "tags": ["aph", "example", "communication-mandate", "bulk-send"],
   "framework": "n",
   "repository": null,

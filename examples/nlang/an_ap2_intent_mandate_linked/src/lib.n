@@ -9,26 +9,26 @@
   "@com::squillo/aph@0.1.0" {
     use { * },
     from: "../../../snapp/aph@0.1.0.nbin",
-    integrity: "sha256-125e2d3a19920a1d4ef7b3d7b96984214957907c76e72d077db965986dd088ea"
+    integrity: "sha256-6c9a2eefeccd69b3e8102f43e791de25784d2a3a7a8be60d48b5616a8526fedd"
   }
 }
 
 mod * {
   #[test]
   fn the_intent_is_named_by_uri() -> () {
-    let l: LinkedMandate = { ap2_intent_mandate_uri: "urn:ap2:intent:3f9c2a7e-1b4d-4e8f-9a0b-6c5d4e3f2a1b", ap2_signed_payload_b64: "eyJpbnRlbnQiOiJwYXkiLCJhbW91bnQiOiIxNDAuMDAiLCJjdXJyZW5jeSI6IlVTRCJ9" }
-    assert_eq!(l.ap2_intent_mandate_uri, "urn:ap2:intent:3f9c2a7e-1b4d-4e8f-9a0b-6c5d4e3f2a1b")
+    let l: APH_SPEC::APH_ENVELOPE::LinkedMandate = { ap2_intent_mandate_uri: "urn:ap2:intent:3f9c2a7e-1b4d-4e8f-9a0b-6c5d4e3f2a1b", ap2_signed_payload_b64: "eyJpbnRlbnQiOiJwYXkiLCJhbW91bnQiOiIxNDAuMDAiLCJjdXJyZW5jeSI6IlVTRCJ9" }
+    assert_eq!(l.ap2_intent_mandate_uri, Some("urn:ap2:intent:3f9c2a7e-1b4d-4e8f-9a0b-6c5d4e3f2a1b"))
   }
 
   #[test]
   fn the_signed_payload_travels_with_it() -> () {
-    let l: LinkedMandate = { ap2_intent_mandate_uri: "urn:ap2:intent:3f9c2a7e-1b4d-4e8f-9a0b-6c5d4e3f2a1b", ap2_signed_payload_b64: "eyJpbnRlbnQiOiJwYXkiLCJhbW91bnQiOiIxNDAuMDAiLCJjdXJyZW5jeSI6IlVTRCJ9" }
-    assert_eq!(l.ap2_signed_payload_b64, "eyJpbnRlbnQiOiJwYXkiLCJhbW91bnQiOiIxNDAuMDAiLCJjdXJyZW5jeSI6IlVTRCJ9")
+    let l: APH_SPEC::APH_ENVELOPE::LinkedMandate = { ap2_intent_mandate_uri: "urn:ap2:intent:3f9c2a7e-1b4d-4e8f-9a0b-6c5d4e3f2a1b", ap2_signed_payload_b64: "eyJpbnRlbnQiOiJwYXkiLCJhbW91bnQiOiIxNDAuMDAiLCJjdXJyZW5jeSI6IlVTRCJ9" }
+    assert_eq!(l.ap2_signed_payload_b64, Some("eyJpbnRlbnQiOiJwYXkiLCJhbW91bnQiOiIxNDAuMDAiLCJjdXJyZW5jeSI6IlVTRCJ9"))
   }
 
   #[test]
   fn the_act_is_labeled_as_a_payment() -> () {
-    let ac: ActClassification = { vocabularies: [{ name: "@com::squillo/aph_guardrails", version: "0.1.0", digest: "sha256-mhSlBjnzsw25+HiXcIJkijKokYkdf0CnUTj4xT0oWJc=" }], labels: ["payment-request", "existing-contact"] }
+    let ac: APH_SPEC::APH_ENVELOPE::ActClassification = { vocabularies: [{ name: "@com::squillo/aph_guardrails", version: "0.1.0", digest: "sha256-mhSlBjnzsw25+HiXcIJkijKokYkdf0CnUTj4xT0oWJc=" }], labels: ["payment-request", "existing-contact"] }
     assert_eq!(ac.labels[0], "payment-request")
   }
 }

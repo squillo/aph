@@ -55,7 +55,7 @@ MUST reject an envelope whose version it does not support, so this value is
 part of the compatibility contract rather than a cosmetic label.
 
 ```nlang
-mod blocks AphVersion {
+pub blocks AphVersion {
   props {
     // Always "0.1" for this revision of the protocol.
     aph_version: str,

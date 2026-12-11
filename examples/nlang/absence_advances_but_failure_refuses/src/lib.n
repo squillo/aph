@@ -10,7 +10,7 @@
   "@com::squillo/aph@0.1.0" {
     use { * },
     from: "../../../snapp/aph@0.1.0.nbin",
-    integrity: "sha256-125e2d3a19920a1d4ef7b3d7b96984214957907c76e72d077db965986dd088ea"
+    integrity: "sha256-6c9a2eefeccd69b3e8102f43e791de25784d2a3a7a8be60d48b5616a8526fedd"
   }
 }
 
@@ -23,8 +23,8 @@ mod * {
 
   #[test]
   fn notary_b_s_record_had_expired() -> () {
-    let r: AphTxtKeyRecord = { version: "APHv1", alg: "ed25519", k: "2Vc3Hpcg1XOoxCBT0qZQYR8WlAlBpvW0nVwRyJI5Ouw", kid: "k1", not_before: "2024-01-01T00:00:00Z", not_after: "2025-01-01T00:00:00Z" }
-    assert_eq!(r.not_after, "2025-01-01T00:00:00Z")
+    let r: APH_SPEC::APH_PROTOCOL::AphTxtKeyRecord = { version: "APHv1", alg: "ed25519", k: "2Vc3Hpcg1XOoxCBT0qZQYR8WlAlBpvW0nVwRyJI5Ouw", kid: "k1", not_before: "2024-01-01T00:00:00Z", not_after: "2025-01-01T00:00:00Z" }
+    assert_eq!(r.not_after, Some("2025-01-01T00:00:00Z"))
   }
 
   #[test]

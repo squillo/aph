@@ -5,7 +5,7 @@
   "description": "A five-step act chain: request, evaluation, approval, mandate issuance, notarization, in the order they happened.",
   "author": "APH Protocol Contributors",
   "authors": [],
-  "license": "Apache-2.0",
+  "license": "<$::License::Apache2_0>",
   "tags": ["aph", "example", "policy", "act-chain"],
   "framework": "n",
   "repository": null,

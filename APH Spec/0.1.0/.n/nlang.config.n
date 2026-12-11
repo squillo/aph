@@ -5,7 +5,7 @@
   "description": "APH (Agent per Human) Protocol Specification: notarization envelope, mandates, and key discovery",
   "author": "Scott Wyatt <scott@squillo.com>, APH Protocol Contributors",
   "authors": [],
-  "license": "Apache-2.0",
+  "license": "<$::License::Apache2_0>",
   "tags": [],
   "framework": "n",
   "repository": "https://github.com/squillo/aph",

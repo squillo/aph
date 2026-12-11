@@ -9,26 +9,26 @@
   "@com::squillo/aph@0.1.0" {
     use { * },
     from: "../../../snapp/aph@0.1.0.nbin",
-    integrity: "sha256-125e2d3a19920a1d4ef7b3d7b96984214957907c76e72d077db965986dd088ea"
+    integrity: "sha256-6c9a2eefeccd69b3e8102f43e791de25784d2a3a7a8be60d48b5616a8526fedd"
   }
 }
 
 mod * {
   #[test]
   fn both_stages_are_named() -> () {
-    let v: VaultMutationMandate = { kind: BridgeStageTransition { from_stage: "review", to_stage: "approved" }, grant_scope_id: "gs_release_bridge" }
+    let v: APH_SPEC::APH_ENVELOPE::VaultMutationMandate = { kind: BridgeStageTransition { from_stage: "review", to_stage: "approved" }, grant_scope_id: "gs_release_bridge" }
     assert_eq!(v.grant_scope_id, "gs_release_bridge")
   }
 
   #[test]
   fn the_transition_is_linked() -> () {
-    let l: LinkedMandate = { vault_mutation: { kind: BridgeStageTransition { from_stage: "review", to_stage: "approved" }, grant_scope_id: "gs_release_bridge" } }
+    let l: APH_SPEC::APH_ENVELOPE::LinkedMandate = { vault_mutation: { kind: BridgeStageTransition { from_stage: "review", to_stage: "approved" }, grant_scope_id: "gs_release_bridge" } }
     assert_eq!(l.vault_mutation.grant_scope_id, "gs_release_bridge")
   }
 
   #[test]
   fn the_request_body_says_the_same() -> () {
-    let c: CommunicationDescriptor = { content_class: "Mutation", body_sha256: "6c165d86c77bd15b6ea5f9c92abe9d3ac4695f4eada29a52b9dd6359417995a7", body_size: 39, preview_lines: 1, preview: "op=bridge_stage;from=review;to=approved" }
+    let c: APH_SPEC::APH_ENVELOPE::CommunicationDescriptor = { content_class: "Mutation", body_sha256: "6c165d86c77bd15b6ea5f9c92abe9d3ac4695f4eada29a52b9dd6359417995a7", body_size: 39, preview_lines: 1, preview: "op=bridge_stage;from=review;to=approved" }
     assert_eq!(c.preview, "op=bridge_stage;from=review;to=approved")
   }
 }

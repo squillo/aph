@@ -5,7 +5,7 @@
   "description": "A VocabularyRef: the scoped name, the exact version, and the SRI digest over the vocabulary artifact's bytes.",
   "author": "APH Protocol Contributors",
   "authors": [],
-  "license": "Apache-2.0",
+  "license": "<$::License::Apache2_0>",
   "tags": ["aph", "example", "act-classification", "vocabulary"],
   "framework": "n",
   "repository": null,

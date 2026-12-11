@@ -44,20 +44,20 @@ A file not declared here never loads. Adding a family means adding a line.
 ## Module Declarations
 
 ```nlang
-mod APH_ACT_SCHEDULING {};
-mod APH_ACT_COMMITMENT {};
-mod APH_ACT_DATA_MUTATION {};
-mod APH_ACT_ACCESS {};
-mod APH_ACT_FINANCIAL {};
-mod APH_ACT_LEGAL {};
-mod APH_ACT_AUTHORITY {};
-mod APH_GUARD_CONSENT {};
-mod APH_GUARD_SAFETY {};
-mod APH_GUARD_INJECTION {};
-mod APH_GUARD_DISCLOSURE {};
-mod APH_JURISDICTION {};
-mod APH_RISK_IRREVERSIBILITY {};
-mod APH_RISK_BLAST_RADIUS {};
-mod APH_URGENCY {};
-mod APH_HUMAN_LOOP {};
+pub mod APH_ACT_SCHEDULING {};
+pub mod APH_ACT_COMMITMENT {};
+pub mod APH_ACT_DATA_MUTATION {};
+pub mod APH_ACT_ACCESS {};
+pub mod APH_ACT_FINANCIAL {};
+pub mod APH_ACT_LEGAL {};
+pub mod APH_ACT_AUTHORITY {};
+pub mod APH_GUARD_CONSENT {};
+pub mod APH_GUARD_SAFETY {};
+pub mod APH_GUARD_INJECTION {};
+pub mod APH_GUARD_DISCLOSURE {};
+pub mod APH_JURISDICTION {};
+pub mod APH_RISK_IRREVERSIBILITY {};
+pub mod APH_RISK_BLAST_RADIUS {};
+pub mod APH_URGENCY {};
+pub mod APH_HUMAN_LOOP {};
 ```

@@ -5,7 +5,7 @@
   "description": "A delegation mandate with rate_limit_per_hour set, so the cap on sends is signed authority rather than agent configuration.",
   "author": "APH Protocol Contributors",
   "authors": [],
-  "license": "Apache-2.0",
+  "license": "<$::License::Apache2_0>",
   "tags": ["aph", "example", "delegation-mandate", "rate-limit"],
   "framework": "n",
   "repository": null,

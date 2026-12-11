@@ -5,7 +5,7 @@
   "description": "The handoff from EnvelopeIssued to Delivered: the notary's decision timestamp precedes the proof, which precedes transport.",
   "author": "APH Protocol Contributors",
   "authors": [],
-  "license": "Apache-2.0",
+  "license": "<$::License::Apache2_0>",
   "tags": ["aph", "example", "flow", "delivery"],
   "framework": "n",
   "repository": null,

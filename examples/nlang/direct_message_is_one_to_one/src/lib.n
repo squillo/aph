@@ -8,26 +8,26 @@
   "@com::squillo/aph@0.1.0" {
     use { * },
     from: "../../../snapp/aph@0.1.0.nbin",
-    integrity: "sha256-125e2d3a19920a1d4ef7b3d7b96984214957907c76e72d077db965986dd088ea"
+    integrity: "sha256-6c9a2eefeccd69b3e8102f43e791de25784d2a3a7a8be60d48b5616a8526fedd"
   }
 }
 
 mod * {
   #[test]
   fn a_dm_has_exactly_one_recipient() -> () {
-    let ch: ChannelDescriptor = { kind: "teams", recipient_addressing: ["19:7f3a9e2b4d4e6f8a0b1c2d3e4f5a6b7c@thread.v2"], recipient_class: "Human" }
+    let ch: APH_SPEC::APH_ENVELOPE::ChannelDescriptor = { kind: "teams", recipient_addressing: ["19:7f3a9e2b4d4e6f8a0b1c2d3e4f5a6b7c@thread.v2"], recipient_class: "Human" }
     assert_eq!(ch.recipient_addressing.len(), 1)
   }
 
   #[test]
   fn the_class_is_spelled_dm() -> () {
-    let c: CommunicationDescriptor = { content_class: "DM", body_sha256: "0219cb058f35895516d1d3eec7a06fecde40b99d1411bc49eecd9760cf4ef461", body_size: 71, preview_lines: 1, preview: "Your badge is ready at the front desk. Bring a photo ID the first time." }
+    let c: APH_SPEC::APH_ENVELOPE::CommunicationDescriptor = { content_class: "DM", body_sha256: "0219cb058f35895516d1d3eec7a06fecde40b99d1411bc49eecd9760cf4ef461", body_size: 71, preview_lines: 1, preview: "Your badge is ready at the front desk. Bring a photo ID the first time." }
     assert_eq!(c.content_class, "DM")
   }
 
   #[test]
   fn the_recipient_is_a_person() -> () {
-    let ch: ChannelDescriptor = { kind: "teams", recipient_addressing: ["19:7f3a9e2b4d4e6f8a0b1c2d3e4f5a6b7c@thread.v2"], recipient_class: "Human" }
-    assert_eq!(ch.recipient_class, "Human")
+    let ch: APH_SPEC::APH_ENVELOPE::ChannelDescriptor = { kind: "teams", recipient_addressing: ["19:7f3a9e2b4d4e6f8a0b1c2d3e4f5a6b7c@thread.v2"], recipient_class: "Human" }
+    assert_eq!(ch.recipient_class, Some("Human"))
   }
 }

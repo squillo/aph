@@ -5,7 +5,7 @@
   "description": "An iMessage direct message from a household assistant to one family member under a per-recipient mandate.",
   "author": "APH Protocol Contributors",
   "authors": [],
-  "license": "Apache-2.0",
+  "license": "<$::License::Apache2_0>",
   "tags": ["aph", "example", "envelope", "imessage"],
   "framework": "n",
   "repository": null,

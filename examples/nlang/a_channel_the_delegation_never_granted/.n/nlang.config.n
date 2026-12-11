@@ -5,7 +5,7 @@
   "description": "A send on WhatsApp under a delegation that lists only Slack: ChannelNotAllowed before any policy runs.",
   "author": "APH Protocol Contributors",
   "authors": [],
-  "license": "Apache-2.0",
+  "license": "<$::License::Apache2_0>",
   "tags": ["aph", "example", "error", "channel"],
   "framework": "n",
   "repository": null,

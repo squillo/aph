@@ -5,7 +5,7 @@
   "description": "A linked vault mutation of kind Custom: a Snapp-defined mutation named by the Snapp's id and a mutation slug.",
   "author": "APH Protocol Contributors",
   "authors": [],
-  "license": "Apache-2.0",
+  "license": "<$::License::Apache2_0>",
   "tags": ["aph", "example", "vault-mutation", "custom"],
   "framework": "n",
   "repository": null,

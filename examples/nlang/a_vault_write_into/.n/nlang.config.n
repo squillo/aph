@@ -5,7 +5,7 @@
   "description": "A linked vault mutation of kind WriteInto: the agent was authorized to write one artifact into a named destination vault.",
   "author": "APH Protocol Contributors",
   "authors": [],
-  "license": "Apache-2.0",
+  "license": "<$::License::Apache2_0>",
   "tags": ["aph", "example", "vault-mutation", "write-into"],
   "framework": "n",
   "repository": null,

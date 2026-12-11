@@ -10,14 +10,14 @@
   "@com::squillo/aph@0.1.0" {
     use { * },
     from: "../../../snapp/aph@0.1.0.nbin",
-    integrity: "sha256-125e2d3a19920a1d4ef7b3d7b96984214957907c76e72d077db965986dd088ea"
+    integrity: "sha256-6c9a2eefeccd69b3e8102f43e791de25784d2a3a7a8be60d48b5616a8526fedd"
   }
 }
 
 mod * {
   #[test]
   fn the_recipient_is_an_agent_not_a_person() -> () {
-    let e: NotarizationEnvelope = {
+    let e: APH_SPEC::APH_ENVELOPE::NotarizationEnvelope = {
       aph_version: "0.1",
       context: ["https://www.w3.org/ns/credentials/v2"],
       type: ["VerifiableCredential", "AgentSendAuthorizationCredential"],
@@ -42,13 +42,13 @@ mod * {
 
   #[test]
   fn a_structured_payload_is_still_bound_by_its_digest() -> () {
-    let c: CommunicationDescriptor = { content_class: "New", body_sha256: "b0d5497dd4644e6d186eafb3329b4b79df9846fbd2a14290d7702e67bb539726", body_size: 68, preview_lines: 1, preview: "route=R-118;stops=14;depart=2026-10-01T05:30:00-05:00;driver=pending" }
+    let c: APH_SPEC::APH_ENVELOPE::CommunicationDescriptor = { content_class: "New", body_sha256: "b0d5497dd4644e6d186eafb3329b4b79df9846fbd2a14290d7702e67bb539726", body_size: 68, preview_lines: 1, preview: "route=R-118;stops=14;depart=2026-10-01T05:30:00-05:00;driver=pending" }
     assert_eq!(c.body_size, 68)
   }
 
   #[test]
   fn the_audience_is_the_receiving_agent_s_key() -> () {
-    let a: Audience = { id: "did:key:z6MkiaMbhXHNA4eJVCCj8dbzKzTgYDKf6crKgHVHid1F1WCT" }
+    let a: APH_SPEC::APH_ENVELOPE::Audience = { id: "did:key:z6MkiaMbhXHNA4eJVCCj8dbzKzTgYDKf6crKgHVHid1F1WCT" }
     assert_eq!(a.id, "did:key:z6MkiaMbhXHNA4eJVCCj8dbzKzTgYDKf6crKgHVHid1F1WCT")
   }
 }

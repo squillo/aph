@@ -5,7 +5,7 @@
   "description": "Two DNS TXT key records published together: the active key with a notAfter and its successor with a notBefore, windows overlapping.",
   "author": "APH Protocol Contributors",
   "authors": [],
-  "license": "Apache-2.0",
+  "license": "<$::License::Apache2_0>",
   "tags": ["aph", "example", "discovery", "rotation"],
   "framework": "n",
   "repository": null,

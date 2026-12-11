@@ -5,7 +5,7 @@
   "description": "A JsonWebSignature2020 proof: no cryptosuite, a P-256 key, and a compact detached JWS with an unencoded payload as the proof value.",
   "author": "APH Protocol Contributors",
   "authors": [],
-  "license": "Apache-2.0",
+  "license": "<$::License::Apache2_0>",
   "tags": ["aph", "example", "proof", "jws"],
   "framework": "n",
   "repository": null,

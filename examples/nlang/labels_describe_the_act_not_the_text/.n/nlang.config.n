@@ -5,7 +5,7 @@
   "description": "Labels classify what the agent is doing, such as first contact or a payment request, rather than summarizing the words.",
   "author": "APH Protocol Contributors",
   "authors": [],
-  "license": "Apache-2.0",
+  "license": "<$::License::Apache2_0>",
   "tags": ["aph", "example", "act-classification", "labels"],
   "framework": "n",
   "repository": null,

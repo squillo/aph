@@ -5,7 +5,7 @@
   "description": "Key discovery runs did:key, then DNS TXT, then did:web: absence of a surface advances, failure of a surface refuses.",
   "author": "APH Protocol Contributors",
   "authors": [],
-  "license": "Apache-2.0",
+  "license": "<$::License::Apache2_0>",
   "tags": ["aph", "example", "discovery", "order"],
   "framework": "n",
   "repository": null,

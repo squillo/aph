@@ -5,7 +5,7 @@
   "description": "A delegation mandate valid for eight hours: a covering agent authorized for one shift and no longer.",
   "author": "APH Protocol Contributors",
   "authors": [],
-  "license": "Apache-2.0",
+  "license": "<$::License::Apache2_0>",
   "tags": ["aph", "example", "delegation-mandate", "short-lived"],
   "framework": "n",
   "repository": null,

@@ -5,7 +5,7 @@
   "description": "The vocabulary digest is SHA-256 over the fetched artifact bytes in SRI form; a digest carried inside the artifact has no protocol meaning.",
   "author": "APH Protocol Contributors",
   "authors": [],
-  "license": "Apache-2.0",
+  "license": "<$::License::Apache2_0>",
   "tags": ["aph", "example", "act-classification", "digest"],
   "framework": "n",
   "repository": null,

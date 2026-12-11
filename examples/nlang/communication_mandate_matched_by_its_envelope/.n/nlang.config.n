@@ -5,7 +5,7 @@
   "description": "A communication mandate beside the communication descriptor it authorized: same class, same digest, same size.",
   "author": "APH Protocol Contributors",
   "authors": [],
-  "license": "Apache-2.0",
+  "license": "<$::License::Apache2_0>",
   "tags": ["aph", "example", "communication-mandate", "envelope"],
   "framework": "n",
   "repository": null,

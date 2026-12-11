@@ -5,7 +5,7 @@
   "description": "matched_scope per-recipient: a rule about this one recipient decided, overriding what the channel rule would have said.",
   "author": "APH Protocol Contributors",
   "authors": [],
-  "license": "Apache-2.0",
+  "license": "<$::License::Apache2_0>",
   "tags": ["aph", "example", "policy", "scope", "recipient"],
   "framework": "n",
   "repository": null,

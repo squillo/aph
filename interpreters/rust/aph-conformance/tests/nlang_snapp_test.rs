@@ -102,6 +102,12 @@ fn block_enum<'a>(
 /// in this file began asking the wrong artifact. Selecting by prefix, and
 /// REFUSING on anything other than exactly one match, is what makes a new
 /// sibling a loud failure instead of a quiet re-target.
+///
+/// One sibling is known and skipped by name: every `nlang export` also
+/// writes `aph@<version>.n.json`, the engine's own serialization of the same
+/// Snapp, untracked and never published. It is not a second protocol
+/// bundle, and counting it would make this test fail on any machine that
+/// has run the exporter while passing in CI.
 fn snapp_blocks() -> serde_json::Map<String, serde_json::Value> {
   let dir = repo_root().join("snapp");
   let mut bundles: std::vec::Vec<std::path::PathBuf> = std::fs::read_dir(&dir)
@@ -111,7 +117,7 @@ fn snapp_blocks() -> serde_json::Map<String, serde_json::Value> {
     .filter(|p| {
       p.file_name()
         .and_then(|n| n.to_str())
-        .map(|n| n.starts_with("aph@"))
+        .map(|n| n.starts_with("aph@") && !n.ends_with(".n.json"))
         .unwrap_or(false)
     })
     .collect();
@@ -132,13 +138,48 @@ fn snapp_blocks() -> serde_json::Map<String, serde_json::Value> {
   let value: serde_json::Value = serde_json::from_str(&raw)
     .unwrap_or_else(|e| std::panic!("{:?} is not valid JSON: {}", bundle, e));
 
-  value
-    .get("mod")
-    .and_then(|m| m.get("*"))
-    .and_then(|m| m.get("blocks"))
-    .and_then(|b| b.as_object())
-    .cloned()
-    .unwrap_or_else(|| std::panic!("{:?} has no mod.*.blocks", bundle))
+  let mut blocks = serde_json::Map::new();
+  collect_module_blocks(&value, &mut blocks);
+  std::assert!(
+    !blocks.is_empty(),
+    "{:?} declares no blocks in any module; the bundle layout has moved and \
+     this walker must be re-anchored, not left passing vacuously",
+    bundle
+  );
+  blocks
+}
+
+/// Collects the blocks every MODULE of the bundle declares, at any depth.
+///
+/// The exporter has written two layouts: every block under the file-root
+/// module (`mod.*.blocks`), and, once the Spec's types moved into their own
+/// public file modules, one `blocks` map per module, nested as
+/// `pub.mod.APH_SPEC.pub.mod.<FILE>.blocks`. Walking `mod` and `pub` covers
+/// both. A container block's own nested `blocks` (the enums inside
+/// `Vocabulary`) stay in place for the lookups that read them, and a name
+/// declared by two modules is refused rather than silently overwritten.
+fn collect_module_blocks(
+  node: &serde_json::Value,
+  out: &mut serde_json::Map<String, serde_json::Value>,
+) {
+  if let std::option::Option::Some(declared) = node.get("blocks").and_then(|b| b.as_object()) {
+    for (name, block) in declared {
+      std::assert!(
+        !out.contains_key(name),
+        "block `{}` is declared by two modules of the bundle; these pins cannot choose between them",
+        name
+      );
+      out.insert(name.clone(), block.clone());
+    }
+  }
+  if let std::option::Option::Some(visible) = node.get("pub") {
+    collect_module_blocks(visible, out);
+  }
+  if let std::option::Option::Some(modules) = node.get("mod").and_then(|m| m.as_object()) {
+    for module in modules.values() {
+      collect_module_blocks(module, out);
+    }
+  }
 }
 
 /// Returns the sorted list of published example envelopes.
