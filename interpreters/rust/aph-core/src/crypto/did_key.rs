@@ -51,7 +51,7 @@ pub fn encode_ed25519(key: &ed25519_dalek::VerifyingKey) -> String {
 /// The Ed25519 sibling is [`encode_ed25519`]; both exist so a notary derives
 /// the DID it publishes rather than transcribing one.
 pub fn encode_p256(key: &p256::ecdsa::VerifyingKey) -> String {
-  let point = key.to_encoded_point(true);
+  let point = key.to_sec1_point(true);
   let mut payload = std::vec::Vec::with_capacity(2 + 33);
   payload.extend_from_slice(&P256_MULTICODEC);
   payload.extend_from_slice(point.as_bytes());
@@ -182,7 +182,7 @@ mod tests {
     std::assert!(did.starts_with("did:key:zDn"), "got {}", did);
     match super::decode(&did).unwrap() {
       super::DecodedDidKey::P256(bytes) => {
-        std::assert_eq!(bytes, key.to_encoded_point(true).as_bytes().to_vec());
+        std::assert_eq!(bytes, key.to_sec1_point(true).as_bytes().to_vec());
       }
       other => std::panic!("expected P256, got {:?}", other),
     }

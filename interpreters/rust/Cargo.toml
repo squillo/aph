@@ -78,14 +78,25 @@ serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 thiserror = "2"
 chrono = { version = "0.4", default-features = false, features = ["std", "clock"] }
-p256 = { version = "0.13", features = ["ecdsa"] }
+# 0.14 and not 0.13: 0.13 reaches crypto-bigint 0.5 (RUSTSEC-2026-0387, fixed
+# in 0.7.6). Signing stays RFC 6979 deterministic, so every published vector
+# is still the byte string this code mints.
+#
+# No `std`: in 0.14 it turns on `getrandom`, which does not compile for
+# wasm32-unknown-unknown without a backend. This workspace signs with keys it is
+# handed and never generates one, so it asks for no random source. The features
+# named here are 0.13's defaults without `std`.
+p256 = { version = "0.14", default-features = false, features = ["alloc", "ecdsa", "pem"] }
 # eddsa-jcs-2022, §8.1's first MUST-support algorithm and the cryptosuite most
 # published examples declare. Deliberately count-free: the corpus grows, and a
 # number here would be a second place to keep swept. The other two §8.1/§8.2
 # paths — ecdsa-jcs-2019 and the detached-JWS carriage — run on `p256` above.
-ed25519-dalek = { version = "2", default-features = false, features = ["std"] }
-# Already in the lockfile via ed25519-dalek — naming it adds no new supply
-# chain. Used only by the conformance suite's recipient-side body-hash check.
+# 3 and not 2: 2 reaches curve25519-dalek 4 (RUSTSEC-2026-0620, fixed in 5.1.0).
+# 3 has no `std` feature; `alloc` is the part of it this workspace had.
+ed25519-dalek = { version = "3", default-features = false, features = ["alloc"] }
+# SHA-256 for `bodySha256` and for publication hashes. `ed25519-dalek` and
+# `p256` above use sha2 0.11 internally, so the lockfile holds both; no sha2
+# type crosses between them.
 sha2 = "0.10"
 # multibase base58btc: proofValue encoding and did:key identifiers.
 bs58 = "0.5"

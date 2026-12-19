@@ -320,7 +320,7 @@ mod tests {
     );
     let (_, notary_vk) = keypair();
     std::assert_eq!(
-      notary_vk.to_encoded_point(false).as_bytes(),
+      notary_vk.to_sec1_point(false).as_bytes(),
       RFC_7515_PUBLIC_POINT.as_slice(),
       "NOTARY_P256_SCALAR must be the `d` of the RFC 7515 A.3.1 ES256 JWK"
     );

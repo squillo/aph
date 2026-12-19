@@ -12,9 +12,10 @@ readme = "README.md"
 # crates.io allows at most 5 keywords, each at most 20 characters.
 keywords = ["aph", "did", "notarization", "resolver", "discovery"]
 categories = ["cryptography", "authentication", "network-programming"]
-# Edition 2024 sets the real floor; stated explicitly so consumers get a
+# crypto-bigint sets the real floor: every release with the RUSTSEC-2026-0387
+# fix still on crates.io needs 1.87. Stated explicitly so consumers get a
 # clear error rather than a cascade of syntax failures.
-rust-version = "1.85"
+rust-version = "1.87"
 
 [dependencies]
 aph-core = { workspace = true }
