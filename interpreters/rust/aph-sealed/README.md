@@ -27,7 +27,8 @@ test` never runs would be drift with no alarm on it.
 use aph_sealed::{seal, unseal, SealedReader};
 
 let sealed = seal(
-    &mut rand::rngs::OsRng,               // production: OS CSPRNG, always
+    // production: OS CSPRNG, always
+    &mut rand::rand_core::UnwrapErr(rand::rngs::SysRng),
     SealedReader { id: "did:web:receiver.example.com".into(), kid: "enc-1".into() },
     &reader_x25519_public_key,            // a keyAgreement key from §8.4 discovery
     envelope_id,                          // the envelope staging this seal

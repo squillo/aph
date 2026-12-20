@@ -102,10 +102,10 @@ pub(crate) fn classify_ipv4(address: std::net::Ipv4Addr) -> AddressClass {
 /// [`classify_ipv4`] means there is ONE v4 table, so a row added there is
 /// automatically enforced on every tunnelling form.
 pub(crate) fn classify_ipv6(address: std::net::Ipv6Addr) -> AddressClass {
-  if let std::option::Option::Some(embedded) = embedded_ipv4(address) {
-    if classify_ipv4(embedded) == AddressClass::Refused {
-      return AddressClass::Refused;
-    }
+  if let std::option::Option::Some(embedded) = embedded_ipv4(address)
+    && classify_ipv4(embedded) == AddressClass::Refused
+  {
+    return AddressClass::Refused;
   }
   let s = address.segments();
   let refused =

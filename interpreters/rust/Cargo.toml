@@ -111,7 +111,8 @@ proptest = "1.5"
 # Linked ONLY by aph-resolver: the executor its two adapters run under.
 tokio = { version = "1", default-features = false, features = ["rt", "net", "time"] }
 # Linked ONLY by aph-resolver: the §8.4.5 DNS TXT query.
-hickory-resolver = "0.24"
+# 0.26.2 is the first release with every published fix; 0.24 and 0.25 have none.
+hickory-resolver = "0.26.2"
 # Linked ONLY by aph-resolver: the §8.4.4 did:web document fetch. `stream`
 # is not decoration — `Response::bytes_stream` is gated behind it, and the
 # 64 KiB cap must abort mid-body rather than read-then-measure.

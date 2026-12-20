@@ -12,10 +12,10 @@ readme = "README.md"
 # crates.io allows at most 5 keywords, each at most 20 characters.
 keywords = ["aph", "did", "notarization", "resolver", "discovery"]
 categories = ["cryptography", "authentication", "network-programming"]
-# crypto-bigint sets the real floor: every release with the RUSTSEC-2026-0387
-# fix still on crates.io needs 1.87. Stated explicitly so consumers get a
-# clear error rather than a cascade of syntax failures.
-rust-version = "1.87"
+# hickory 0.26 sets the real floor: every release with its 2026 fixes needs 1.88.
+# Stated explicitly so consumers get a clear error rather than a cascade of
+# syntax failures.
+rust-version = "1.88"
 
 [dependencies]
 aph-core = { workspace = true }
@@ -26,7 +26,7 @@ futures-util = { workspace = true }
 
 [dev-dependencies]
 # `macros` for `#[tokio::test]`; `rt` already arrives from the workspace
-# entry. No test in this crate opens a socket, so no other feature is
-# needed — the async tests exist because the port methods return futures,
-# not because they do I/O.
+# entry. The one fake DNS server the tests start listens on loopback, over the
+# same `net` the adapters use, so no other feature is needed and no test
+# reaches the network.
 tokio = { workspace = true, features = ["macros"] }

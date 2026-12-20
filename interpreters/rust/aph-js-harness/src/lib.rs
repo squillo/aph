@@ -452,5 +452,5 @@ fn host_utf8_encode(
   // stands in for.
   let utf8 = text.to_std_string_lossy().into_bytes();
   boa_engine::object::builtins::JsUint8Array::from_iter(utf8, context)
-    .map(|array| boa_engine::JsValue::from(array))
+    .map(boa_engine::JsValue::from)
 }
