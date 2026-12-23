@@ -80,6 +80,13 @@ pub mod verification;
 mod prop_tests;
 
 // Re-exports — public surface.
+//
+// The two crypto crates whose types this crate's public API takes and returns (`crypto::did_key`,
+// `crypto::signing`, `crypto::jws_detached`, `crypto::eddsa_jcs`, `crypto::ecdsa_jcs`, `rotation`),
+// re-exported so a caller names the exact major aph-core was built with, rather than declaring a
+// second dependency row on the same crate beside its own.
+pub use ed25519_dalek;
+pub use p256;
 pub use a2a_extension::{APH_EXTENSION_URI, aph_a2a_extension};
 pub use aph_config::{
   ALG_EDDSA, ALG_ES256, APH_CONTEXT_V1, APH_CREDENTIAL_TYPE, APH_DI_CRYPTOSUITE, APH_VERSION,
