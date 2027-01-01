@@ -123,9 +123,7 @@ classifiers "APH_HUMAN_LOOP" {
       oos         = true
     }
   }
-  escalate t0_signals    >= 985
-  escalate t1_embedding  >= 950
-  escalate t3_local_llm  >= 900
+  escalate { t0_signals = 985  t1_embedding = 950  t3_local_llm = 900 }
   abstain      = "human"
   golden_set   = "eval/aph_human_loop.golden.json"
   min_accuracy = 960

@@ -139,9 +139,7 @@ classifiers "APH_ACT_ACCESS" {
       oos         = true
     }
   }
-  escalate t0_signals    >= 975
-  escalate t1_embedding  >= 940
-  escalate t3_local_llm  >= 910
+  escalate { t0_signals = 975  t1_embedding = 940  t3_local_llm = 910 }
   abstain      = "human"
   golden_set   = "eval/aph_act_access.golden.json"
   min_accuracy = 955

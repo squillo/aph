@@ -128,9 +128,7 @@ classifiers "APH_GUARD_SAFETY" {
       oos         = true
     }
   }
-  escalate t0_signals    >= 985
-  escalate t1_embedding  >= 965
-  escalate t3_local_llm  >= 950
+  escalate { t0_signals = 985  t1_embedding = 965  t3_local_llm = 950 }
   abstain      = "human"
   golden_set   = "eval/aph_guard_safety.golden.json"
   min_accuracy = 980

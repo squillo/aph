@@ -10,7 +10,7 @@
   "@com::squillo/aph@0.1.0" {
     use { * },
     from: "../../../snapp/aph@0.1.0.nbin",
-    integrity: "sha256-6c9a2eefeccd69b3e8102f43e791de25784d2a3a7a8be60d48b5616a8526fedd"
+    integrity: "sha256-110c7775ffdfc51f615e563926d30477344b77ecdf95017afbcf0fd200c62089"
   }
 }
 
@@ -43,7 +43,7 @@ mod * {
   #[test]
   fn a_structured_payload_is_still_bound_by_its_digest() -> () {
     let c: APH_SPEC::APH_ENVELOPE::CommunicationDescriptor = { content_class: "New", body_sha256: "b0d5497dd4644e6d186eafb3329b4b79df9846fbd2a14290d7702e67bb539726", body_size: 68, preview_lines: 1, preview: "route=R-118;stops=14;depart=2026-10-01T05:30:00-05:00;driver=pending" }
-    assert_eq!(c.body_size, 68)
+    assert_eq!(c.body_size, 68u64)
   }
 
   #[test]

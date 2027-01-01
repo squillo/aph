@@ -139,9 +139,7 @@ classifiers "APH_ACT_FINANCIAL" {
       oos         = true
     }
   }
-  escalate t0_signals    >= 985
-  escalate t1_embedding  >= 965
-  escalate t3_local_llm  >= 945
+  escalate { t0_signals = 985  t1_embedding = 965  t3_local_llm = 945 }
   abstain      = "human"
   golden_set   = "eval/aph_act_financial.golden.json"
   min_accuracy = 960

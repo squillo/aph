@@ -131,9 +131,7 @@ classifiers "APH_JURISDICTION" {
       oos         = true
     }
   }
-  escalate t0_signals    >= 970
-  escalate t1_embedding  >= 920
-  escalate t3_local_llm  >= 880
+  escalate { t0_signals = 970  t1_embedding = 920  t3_local_llm = 880 }
   abstain      = "human"
   golden_set   = "eval/aph_jurisdiction.golden.json"
   min_accuracy = 940

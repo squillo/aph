@@ -123,9 +123,7 @@ classifiers "APH_GUARD_INJECTION" {
       oos         = true
     }
   }
-  escalate t0_signals    >= 975
-  escalate t1_embedding  >= 940
-  escalate t3_local_llm  >= 920
+  escalate { t0_signals = 975  t1_embedding = 940  t3_local_llm = 920 }
   abstain      = "human"
   golden_set   = "eval/aph_guard_injection.golden.json"
   min_accuracy = 960

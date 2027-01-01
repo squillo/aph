@@ -14,7 +14,7 @@
   "@com::squillo/aph@0.1.0" {
     use { * },
     from: "../../../snapp/aph@0.1.0.nbin",
-    integrity: "sha256-6c9a2eefeccd69b3e8102f43e791de25784d2a3a7a8be60d48b5616a8526fedd"
+    integrity: "sha256-110c7775ffdfc51f615e563926d30477344b77ecdf95017afbcf0fd200c62089"
   }
 }
 
@@ -53,7 +53,7 @@ mod * {
   #[test]
   fn the_size_is_the_second_binding() -> () {
     let c: APH_SPEC::APH_ENVELOPE::CommunicationDescriptor = { content_class: "Reply", body_sha256: "b787db2a6a2c06145bd3ca8c1da9731c86ac5a2832a0f43ca3dc498923e55100", body_size: 94, preview_lines: 1, preview: "Thanks, Maria. The revised loan estimate is attached; nothing else on the application changed." }
-    assert_eq!(c.body_size, 94)
+    assert_eq!(c.body_size, 94u64)
   }
 
   #[test]

@@ -113,9 +113,7 @@ classifiers "APH_RISK_BLAST_RADIUS" {
       oos         = true
     }
   }
-  escalate t0_signals    >= 970
-  escalate t1_embedding  >= 940
-  escalate t3_local_llm  >= 900
+  escalate { t0_signals = 970  t1_embedding = 940  t3_local_llm = 900 }
   abstain      = "human"
   golden_set   = "eval/aph_risk_blast_radius.golden.json"
   min_accuracy = 950

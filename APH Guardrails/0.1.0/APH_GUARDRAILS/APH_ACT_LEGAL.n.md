@@ -135,9 +135,7 @@ classifiers "APH_ACT_LEGAL" {
       oos         = true
     }
   }
-  escalate t0_signals    >= 980
-  escalate t1_embedding  >= 960
-  escalate t3_local_llm  >= 940
+  escalate { t0_signals = 980  t1_embedding = 960  t3_local_llm = 940 }
   abstain      = "human"
   golden_set   = "eval/aph_act_legal.golden.json"
   min_accuracy = 960

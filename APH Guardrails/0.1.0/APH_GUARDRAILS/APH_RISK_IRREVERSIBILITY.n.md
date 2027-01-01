@@ -107,9 +107,7 @@ classifiers "APH_RISK_IRREVERSIBILITY" {
       oos         = true
     }
   }
-  escalate t0_signals    >= 975
-  escalate t1_embedding  >= 945
-  escalate t3_local_llm  >= 905
+  escalate { t0_signals = 975  t1_embedding = 945  t3_local_llm = 905 }
   abstain      = "human"
   golden_set   = "eval/aph_risk_irreversibility.golden.json"
   min_accuracy = 960
