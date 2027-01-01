@@ -27,6 +27,33 @@ fn repo_root() -> std::path::PathBuf {
 
 /// Loads the committed Snapp bundle's block definitions.
 ///
+/// A container block's own nested blocks. The exporter has written them two
+/// ways: at `<block>.blocks`, and, since nested declarations carry their own
+/// visibility, wrapped as `<block>.pub.blocks`. Both are read here, in one
+/// place, so the lookups below ask about the declaration and not about which
+/// wrapper a given engine writes.
+fn nested_blocks(
+  block: &serde_json::Value,
+) -> std::option::Option<&serde_json::Map<String, serde_json::Value>> {
+  block
+    .get("blocks")
+    .or_else(|| block.get("pub").and_then(|visible| visible.get("blocks")))
+    .and_then(|nested| nested.as_object())
+}
+
+/// One enum variant's fields. The exporter has written them under `items`
+/// and, since variants carry typed fields like a record, under `props`; a
+/// unit variant carries neither. Reading both here keeps the variant checks
+/// asking about the declaration, not about the key a given engine chose.
+fn variant_fields(
+  variant: &serde_json::Value,
+) -> std::option::Option<&serde_json::Map<String, serde_json::Value>> {
+  variant
+    .get("items")
+    .or_else(|| variant.get("props"))
+    .and_then(|fields| fields.as_object())
+}
+
 /// One named block's `props`, wherever the bundle declares it.
 ///
 /// The exporter nests a child block inside its parent's `blocks` map — the
@@ -48,7 +75,7 @@ fn block_props<'a>(
   }
   blocks
     .values()
-    .filter_map(|parent| parent.get("blocks").and_then(|n| n.as_object()))
+    .filter_map(nested_blocks)
     .find_map(|nested| {
       nested
         .get(block_name)
@@ -78,7 +105,7 @@ fn block_enum<'a>(
   }
   blocks
     .values()
-    .filter_map(|parent| parent.get("blocks").and_then(|n| n.as_object()))
+    .filter_map(nested_blocks)
     .find_map(|nested| {
       nested
         .get(block_name)
@@ -317,10 +344,7 @@ fn check_enum(
   // Every remaining key must be an item of that variant. A unit variant
   // such as `Revoke` declares no items, so any extra key is a mismatch.
   let empty = serde_json::Map::new();
-  let items = variant
-    .get("items")
-    .and_then(|i| i.as_object())
-    .unwrap_or(&empty);
+  let items = variant_fields(variant).unwrap_or(&empty);
   for key in json.keys() {
     if key == ENUM_TAG_KEY {
       continue;
@@ -385,11 +409,7 @@ fn check_object(
       }
     };
     seen.insert(std::format!("{}.{}", block_name, tag));
-    let items = variant
-      .get("items")
-      .and_then(serde_json::Value::as_object)
-      .cloned()
-      .unwrap_or_default();
+    let items = variant_fields(variant).cloned().unwrap_or_default();
     for key in json.keys() {
       if key == "kind" {
         continue;
@@ -684,11 +704,9 @@ fn snapp_vocabulary_discriminants(enum_name: &str) -> std::collections::BTreeMap
   let blocks = snapp_blocks();
   let vocabulary = blocks
     .get("Vocabulary")
-    .and_then(serde_json::Value::as_object)
+    .filter(|block| block.is_object())
     .unwrap_or_else(|| std::panic!("the Snapp has no `Vocabulary` block"));
-  let declared = vocabulary
-    .get("blocks")
-    .and_then(serde_json::Value::as_object)
+  let declared = nested_blocks(vocabulary)
     .unwrap_or_else(|| std::panic!("`Vocabulary` declares no nested `blocks`"));
   let variants = declared
     .get(enum_name)
