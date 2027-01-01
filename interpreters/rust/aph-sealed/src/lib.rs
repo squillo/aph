@@ -131,7 +131,7 @@ fn unb64(text: &str, field: &'static str) -> std::result::Result<Vec<u8>, SealEr
 /// parameter for the same reason `now` is one in verification: this
 /// function stays deterministic under test and honest about its inputs —
 /// and in PRODUCTION the argument must be an operating-system CSPRNG
-/// (`rand::rngs::OsRng`); a seeded RNG there reuses ephemeral keys, which
+/// (`rand::rngs::SysRng`); a seeded RNG there reuses ephemeral keys, which
 /// is key compromise by another name.
 pub fn seal(
   csprng: &mut impl rand::CryptoRng,
@@ -143,7 +143,7 @@ pub fn seal(
   let pk = <Kem as KemTrait>::PublicKey::from_bytes(reader_public_key)
     .map_err(|_| SealError::MalformedKey("reader public"))?;
   let aad = context_aad(SUITE, &reader, envelope_id);
-  let (encapped, ciphertext) = hpke::single_shot_seal::<ChaCha20Poly1305, HkdfSha256, Kem, _>(
+  let (encapped, ciphertext) = hpke::single_shot_seal_with_rng::<ChaCha20Poly1305, HkdfSha256, Kem>(
     &OpModeS::Base,
     &pk,
     INFO,

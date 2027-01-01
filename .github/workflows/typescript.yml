@@ -21,7 +21,7 @@ name: TypeScript interpreter
 # divergence landed with every checkmark green.
 on:
   push:
-    branches: [main]
+    branches: [main, nightly]
     paths:
       - "interpreters/typescript/**"
       - "interpreters/rust/aph-js-harness/**"
@@ -31,7 +31,7 @@ on:
       - "spec/**"
       - ".github/workflows/typescript.yml"
   pull_request:
-    branches: [main]
+    branches: [main, nightly]
     paths:
       - "interpreters/typescript/**"
       - "interpreters/rust/aph-js-harness/**"

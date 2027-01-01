@@ -23,3 +23,5 @@ interpreters/rust/target/
 
 # The engine writes its last check/test diagnostics beside each package config; regenerable.
 **/.n/last_diagnostics.json
+# Squillo intel and simplify caches (STC writes them inside crate dirs); byproducts, never source (1.1.76 freeze).
+.squillo/

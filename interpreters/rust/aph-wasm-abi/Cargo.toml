@@ -35,7 +35,8 @@ aph-core = { workspace = true }
 # `aph-ts`'s missing serde-wasm-bindgen and `aph-py`'s missing pythonize.
 serde_json = { workspace = true }
 
-# `aph-core`'s p256 dependency pulls getrandom transitively, and on
+# `aph-core` pulls in no getrandom. This row covers a later dependency that asks
+# getrandom 0.2 for randomness, because on
 # wasm32-unknown-unknown getrandom refuses to compile without a backend chosen
 # by hand. `aph-ts` picks `js` because a browser or Node host supplies
 # `crypto.getRandomValues`. This module has no such host BY DESIGN — it runs

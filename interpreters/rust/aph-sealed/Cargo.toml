@@ -22,9 +22,9 @@ base64 = { workspace = true }
 # RFC 9180 HPKE, pure Rust — this repository writes no cryptography. The
 # single pinned suite (X25519-HKDF-SHA256 / HKDF-SHA256 / ChaCha20-Poly1305)
 # is the one RFC 0008 §1 names; no other suite is compiled in.
-hpke = { version = "0.13", default-features = false, features = ["alloc", "x25519"] }
-# rand 0.9 to match hpke's rand_core 0.9 trait identity exactly.
-rand = "0.9"
+hpke = { version = "0.14", default-features = false, features = ["alloc", "x25519", "chacha"] }
+# rand 0.10 to match hpke's rand_core 0.10 trait identity exactly.
+rand = "0.10"
 
 [dev-dependencies]
 sha2 = "0.10"

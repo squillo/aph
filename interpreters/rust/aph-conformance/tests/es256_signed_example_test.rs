@@ -273,7 +273,7 @@ fn the_scalars_are_the_published_vectors_their_documents_print() {
   std::assert_eq!(
     notary_signing_key()
       .verifying_key()
-      .to_encoded_point(false)
+      .to_sec1_point(false)
       .as_bytes(),
     RFC_7515_PUBLIC_POINT.as_slice(),
     "the notary scalar must be the `d` of the RFC 7515 A.3.1 ES256 JWK"

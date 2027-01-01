@@ -19,8 +19,9 @@ aph-core = { workspace = true }
 serde_json = { workspace = true }
 wasm-bindgen = { workspace = true }
 
-# aph-core's p256 dependency pulls getrandom transitively; on
-# wasm32-unknown-unknown getrandom needs its "js" backend enabled.
+# aph-core pulls in no getrandom. This row covers a later dependency that asks
+# getrandom 0.2 for randomness: on wasm32-unknown-unknown that version compiles
+# only with a backend, and a JavaScript host has one.
 [target.'cfg(target_arch = "wasm32")'.dependencies]
 getrandom = { version = "0.2", features = ["js"] }
 
