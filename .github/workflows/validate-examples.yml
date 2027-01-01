@@ -2,9 +2,9 @@ name: Validate examples
 
 on:
   push:
-    branches: [main]
+    branches: [main, nightly]
   pull_request:
-    branches: [main]
+    branches: [main, nightly]
 
 # Least privilege: jq and grep over a checkout need nothing writable.
 permissions:

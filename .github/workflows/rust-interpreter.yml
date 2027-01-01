@@ -2,19 +2,20 @@ name: Rust interpreter
 
 on:
   push:
-    branches: [main]
+    branches: [main, nightly]
     paths:
       - "interpreters/rust/**"
       - "examples/**"
       - "spec/**"
+      - "snapp/**"
+      - "APH Spec/**"
+      - "APH Guardrails/**"
       - ".github/workflows/rust-interpreter.yml"
+  # Every pull request runs the Rust suite, with no path filter: main requires
+  # this check, and a path-filtered required check would leave a promotion
+  # waiting on a job that never starts. A check that did not run is not a pass.
   pull_request:
-    branches: [main]
-    paths:
-      - "interpreters/rust/**"
-      - "examples/**"
-      - "spec/**"
-      - ".github/workflows/rust-interpreter.yml"
+    branches: [main, nightly]
 
 # Least privilege: this workflow only reads the tree. Nothing it runs needs a
 # writable token, so the default grant is narrowed to read-only here rather

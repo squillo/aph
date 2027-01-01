@@ -16,7 +16,7 @@ name: Elixir binding
 # and the versions this was tested against are nowhere on record.
 on:
   push:
-    branches: [main]
+    branches: [main, nightly]
     paths:
       - "interpreters/elixir/**"
       - "interpreters/rust/aph-core/**"
@@ -24,7 +24,7 @@ on:
       - "examples/**"
       - ".github/workflows/elixir.yml"
   pull_request:
-    branches: [main]
+    branches: [main, nightly]
     paths:
       - "interpreters/elixir/**"
       - "interpreters/rust/aph-core/**"

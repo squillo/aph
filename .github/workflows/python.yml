@@ -16,7 +16,7 @@ name: Python binding
 # With them, nothing else in the repository can affect it.
 on:
   push:
-    branches: [main]
+    branches: [main, nightly]
     paths:
       - "interpreters/rust/aph-py/**"
       - "interpreters/rust/aph-core/**"
@@ -25,7 +25,7 @@ on:
       - "examples/**"
       - ".github/workflows/python.yml"
   pull_request:
-    branches: [main]
+    branches: [main, nightly]
     paths:
       - "interpreters/rust/aph-py/**"
       - "interpreters/rust/aph-core/**"

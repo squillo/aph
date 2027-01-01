@@ -2,7 +2,7 @@ name: Go binding
 
 on:
   push:
-    branches: [main]
+    branches: [main, nightly]
     paths:
       - "interpreters/go/**"
       - "interpreters/rust/aph-wasm-abi/**"
