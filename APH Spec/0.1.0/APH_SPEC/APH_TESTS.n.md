@@ -142,13 +142,13 @@ fn communication_body_sha256() -> () {
 #[test]
 fn communication_body_size() -> () {
   let c: CommunicationDescriptor = { content_class: "Reply", body_sha256: "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", body_size: 1842, preview_lines: 3, preview: "Hey team" }
-  assert_eq!(c.body_size, 1842)
+  assert_eq!(c.body_size, 1842u64)
 }
 
 #[test]
 fn communication_preview_lines() -> () {
   let c: CommunicationDescriptor = { content_class: "Reply", body_sha256: "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", body_size: 1842, preview_lines: 3, preview: "Hey team" }
-  assert_eq!(c.preview_lines, 3)
+  assert_eq!(c.preview_lines, 3u32)
 }
 
 // The authorization decision and the scope that produced it.
@@ -200,7 +200,7 @@ fn delegation_agent_did() -> () {
 #[test]
 fn delegation_rate_limit_per_hour() -> () {
   let d: DelegationMandate = { id: "urn:uuid:00000000-0000-4000-8000-0000000000a1", human_principal_did: "did:key:zAlice", agent_did: "did:web:agent.example", rate_limit_per_hour: 12, valid_from: "2026-05-21T00:00:00Z", valid_until: "2026-05-22T00:00:00Z", principal_signature: "z-illustrative-human", notary_signature: "z-illustrative" }
-  assert_eq!(d.rate_limit_per_hour, Some(12))
+  assert_eq!(d.rate_limit_per_hour, Some(12u32))
 }
 
 #[test]

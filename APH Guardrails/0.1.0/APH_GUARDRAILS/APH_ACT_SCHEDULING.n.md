@@ -127,8 +127,7 @@ classifiers "APH_ACT_SCHEDULING" {
       oos         = true
     }
   }
-  escalate t0_signals    >= 940
-  escalate t1_embedding  >= 860
+  escalate { t0_signals = 940  t1_embedding = 860 }
   abstain      = "clarify"
   golden_set   = "eval/aph_act_scheduling.golden.json"
   min_accuracy = 920

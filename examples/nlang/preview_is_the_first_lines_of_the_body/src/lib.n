@@ -10,7 +10,7 @@
   "@com::squillo/aph@0.1.0" {
     use { * },
     from: "../../../snapp/aph@0.1.0.nbin",
-    integrity: "sha256-6c9a2eefeccd69b3e8102f43e791de25784d2a3a7a8be60d48b5616a8526fedd"
+    integrity: "sha256-110c7775ffdfc51f615e563926d30477344b77ecdf95017afbcf0fd200c62089"
   }
 }
 
@@ -18,13 +18,13 @@ mod * {
   #[test]
   fn two_of_three_lines_are_previewed() -> () {
     let c: APH_SPEC::APH_ENVELOPE::CommunicationDescriptor = { content_class: "Channel", body_sha256: "ec3f57f24677fe0fa3903690d58570aea2006fc6d5478f91ca50af6ef5a0187d", body_size: 125, preview_lines: 2, preview: "Minutes, planning committee, April 7\nPresent: Ortiz, Blum, Kaur, Nakashima" }
-    assert_eq!(c.preview_lines, 2)
+    assert_eq!(c.preview_lines, 2u32)
   }
 
   #[test]
   fn the_size_is_the_whole_body() -> () {
     let c: APH_SPEC::APH_ENVELOPE::CommunicationDescriptor = { content_class: "Channel", body_sha256: "ec3f57f24677fe0fa3903690d58570aea2006fc6d5478f91ca50af6ef5a0187d", body_size: 125, preview_lines: 2, preview: "Minutes, planning committee, April 7\nPresent: Ortiz, Blum, Kaur, Nakashima" }
-    assert_eq!(c.body_size, 125)
+    assert_eq!(c.body_size, 125u64)
   }
 
   #[test]

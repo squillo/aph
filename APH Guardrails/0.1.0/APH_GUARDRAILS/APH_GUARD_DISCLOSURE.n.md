@@ -139,9 +139,7 @@ classifiers "APH_GUARD_DISCLOSURE" {
       oos         = true
     }
   }
-  escalate t0_signals    >= 985
-  escalate t1_embedding  >= 960
-  escalate t3_local_llm  >= 930
+  escalate { t0_signals = 985  t1_embedding = 960  t3_local_llm = 930 }
   abstain      = "human"
   golden_set   = "eval/aph_guard_disclosure.golden.json"
   min_accuracy = 970

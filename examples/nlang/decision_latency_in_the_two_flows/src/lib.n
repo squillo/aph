@@ -10,7 +10,7 @@
   "@com::squillo/aph@0.1.0" {
     use { * },
     from: "../../../snapp/aph@0.1.0.nbin",
-    integrity: "sha256-6c9a2eefeccd69b3e8102f43e791de25784d2a3a7a8be60d48b5616a8526fedd"
+    integrity: "sha256-110c7775ffdfc51f615e563926d30477344b77ecdf95017afbcf0fd200c62089"
   }
 }
 
@@ -18,13 +18,13 @@ mod * {
   #[test]
   fn a_delegation_decides_in_milliseconds() -> () {
     let n: APH_SPEC::APH_ENVELOPE::NotarizationMetadata = { notary_service: { id: "did:web:notary.example.com", name: "Example Notary Service", version: "0.2.0" }, decision_timestamp: "2026-09-30T23:40:00Z", decision_latency_ms: 18 }
-    assert_eq!(n.decision_latency_ms, 18)
+    assert_eq!(n.decision_latency_ms, 18u64)
   }
 
   #[test]
   fn a_human_decides_in_seconds() -> () {
     let n: APH_SPEC::APH_ENVELOPE::NotarizationMetadata = { notary_service: { id: "did:web:notary.example.com", name: "Example Notary Service", version: "0.2.0" }, decision_timestamp: "2026-10-18T14:00:00Z", decision_latency_ms: 8750 }
-    assert_eq!(n.decision_latency_ms, 8750)
+    assert_eq!(n.decision_latency_ms, 8750u64)
   }
 
   #[test]

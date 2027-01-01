@@ -116,9 +116,7 @@ classifiers "APH_URGENCY" {
       oos         = true
     }
   }
-  escalate t0_signals    >= 950
-  escalate t1_embedding  >= 880
-  escalate t3_local_llm  >= 820
+  escalate { t0_signals = 950  t1_embedding = 880  t3_local_llm = 820 }
   abstain      = "escalate"
   golden_set   = "eval/aph_urgency.golden.json"
   min_accuracy = 930

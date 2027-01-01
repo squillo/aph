@@ -9,7 +9,7 @@
   "@com::squillo/aph@0.1.0" {
     use { * },
     from: "../../../snapp/aph@0.1.0.nbin",
-    integrity: "sha256-6c9a2eefeccd69b3e8102f43e791de25784d2a3a7a8be60d48b5616a8526fedd"
+    integrity: "sha256-110c7775ffdfc51f615e563926d30477344b77ecdf95017afbcf0fd200c62089"
   }
 }
 
@@ -29,6 +29,6 @@ mod * {
   #[test]
   fn the_digest_covers_the_advisory_text() -> () {
     let c: APH_SPEC::APH_ENVELOPE::CommunicationDescriptor = { content_class: "Broadcast", body_sha256: "b19089d6771f57ee168a7965e0e0cd6ebb61705ee410885449aabe123823db35", body_size: 103, preview_lines: 1, preview: "Boil-water advisory lifted for the Hillcrest zone as of 6:00 AM. Flush taps for two minutes before use." }
-    assert_eq!(c.body_size, 103)
+    assert_eq!(c.body_size, 103u64)
   }
 }

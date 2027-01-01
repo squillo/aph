@@ -141,9 +141,7 @@ classifiers "APH_ACT_DATA_MUTATION" {
       oos         = true
     }
   }
-  escalate t0_signals    >= 970
-  escalate t1_embedding  >= 930
-  escalate t3_local_llm  >= 900
+  escalate { t0_signals = 970  t1_embedding = 930  t3_local_llm = 900 }
   abstain      = "human"
   golden_set   = "eval/aph_act_data_mutation.golden.json"
   min_accuracy = 960

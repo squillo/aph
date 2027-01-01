@@ -10,7 +10,7 @@
   "@com::squillo/aph@0.1.0" {
     use { * },
     from: "../../../snapp/aph@0.1.0.nbin",
-    integrity: "sha256-6c9a2eefeccd69b3e8102f43e791de25784d2a3a7a8be60d48b5616a8526fedd"
+    integrity: "sha256-110c7775ffdfc51f615e563926d30477344b77ecdf95017afbcf0fd200c62089"
   }
 }
 
@@ -24,12 +24,12 @@ mod * {
   #[test]
   fn the_size_is_zero() -> () {
     let c: APH_SPEC::APH_ENVELOPE::CommunicationDescriptor = { content_class: "New", body_sha256: "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", body_size: 0, preview_lines: 0, preview: "" }
-    assert_eq!(c.body_size, 0)
+    assert_eq!(c.body_size, 0u64)
   }
 
   #[test]
   fn nothing_is_previewed() -> () {
     let c: APH_SPEC::APH_ENVELOPE::CommunicationDescriptor = { content_class: "New", body_sha256: "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", body_size: 0, preview_lines: 0, preview: "" }
-    assert_eq!(c.preview_lines, 0)
+    assert_eq!(c.preview_lines, 0u32)
   }
 }

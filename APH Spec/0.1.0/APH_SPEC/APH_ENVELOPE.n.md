@@ -196,7 +196,7 @@ pub blocks ChannelDescriptor {
     // is "no claim", and every envelope minted before the field existed
     // stays byte-identical.
     #[optional(true)]
-    recipient_class: RecipientClass,
+    recipient_class: $::APH_SPEC::APH_PROTOCOL::Vocabulary::RecipientClass,
   }
 }
 ```
