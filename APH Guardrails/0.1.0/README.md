@@ -56,18 +56,19 @@ Three limits, stated so they cannot be discovered later:
    vocabulary by `{name, version, digest}`. Publication and resolution
    ride spec §8.5 (`_aph._vocab.<domain>`, digest-pinned, absent advances
    / corrupt refuses). The blessed citation for this bundle (re-blessed
-   2026-12-11 after the bundle was re-emitted on nlang 8756058f7, wire 50;
-   supersedes the 2026-11-17 wire-42 blessing):
+   2027-01-01 after the bundle was re-emitted on nlang c60619a1f, wire 51;
+   supersedes the 2026-12-11 wire-50 blessing):
    `name = "@com::squillo/aph_guardrails"`, `version = "0.1.0"`,
-   `digest = "sha256-OrN4TtaoPPxsrGxV4Wa6KqxvIZU0Ko31dUnh0xN/its="` —
+   `digest = "sha256-0mncljcypCx7FWmTAWWCflDKgqe9wfksw/VJT0S7fS4="` —
    SHA-256 over the fetched artifact bytes (SRI-style, RFC 0010) of the
    compiled bundle `snapp/aph_guardrails@0.1.0.json`, which is also the
    machine-readable registry of the 184 labels and the artifact the
    reference repository's freshness weld regenerates from these sources
-   on every test run; `aph render-vocab` computes exactly this value. (The
+   wherever the engine is installed (CI has none, so it skips there); `aph render-vocab` computes exactly this value. (The
    bundle's internal `@snapp.integrity` string has no protocol meaning —
-   RFC 0010.) Earlier coordinates are RETIRED, not frozen: the 2026-11-17
-   digest (`sha256-6dGv…`) covers the wire-42 bytes and the 2026-11-08
+   RFC 0010.) Earlier coordinates are RETIRED, not frozen: the 2026-12-11
+   digest (`sha256-OrN4…`) covers the wire-50 bytes, the 2026-11-17
+   digest (`sha256-6dGv…`) the wire-42 bytes and the 2026-11-08
    digest (`sha256-mhSl…`) the wire-41 bytes; the 2026-08-31
    digest (`sha256-iTJRG…`) matched no committed revision of the bundle,
    and the alpha.1 bundle left the tree with that re-emit (one name, one

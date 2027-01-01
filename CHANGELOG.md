@@ -33,6 +33,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - **Bundles re-emitted on nlang 8756058f7 (wire 50); the Spec's types are public and module-scoped; the guardrails coordinate re-blessed.** The engine now enforces declaration visibility, so the Spec declares each type `pub` directly in its file module and the module chains of both bundles are public. A consumer's `use { * }` imports only a dependency's root surface, so the N Lang examples name Spec types by module (`APH_SPEC::APH_MANDATES::DelegationMandate`) and compare optional props against `Some("...")`. Package configs write the license as the typed `<$::License::Apache2_0>`. The guardrails citation's digest is now `sha256-OrN4TtaoPPxsrGxV4Wa6KqxvIZU0Ko31dUnh0xN/its=` (SHA-256 over `snapp/aph_guardrails@0.1.0.json`, RFC 0010); the wire-42 digest is retired. Label content is unchanged: 16 families, 184 labels.
 
+- **Bundles re-emitted on nlang c60619a1f (wire 51); the guardrails coordinate re-blessed.** The engine refuses wire-50 bundles. Each guardrail family now writes its escalation as Taxa's keyed ladder (`escalate { t0_signals = N … }`, thresholds unchanged), `RecipientClass` is named by module path, and the examples' integer assertions use typed literals. The guardrails citation's digest is now `sha256-0mncljcypCx7FWmTAWWCflDKgqe9wfksw/VJT0S7fS4=` (SHA-256 over `snapp/aph_guardrails@0.1.0.json`, RFC 0010); the wire-50 digest is retired. Label content is unchanged: 16 families, 184 labels, 552 examples. The spec skill no longer repeats the digest; the Guardrails README is its one home.
+
 ## [0.2.0] — 2026-08-29
 
 **THE 0.2 CUT.** `spec/aph-0.2.md` is FINAL for the v0.2 line, published
